@@ -633,7 +633,6 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
             border-color: var(--accent-gold);
         }
-
         .trainer-image {
             width: 100%;
             height: 400px;
@@ -642,16 +641,25 @@
             overflow: hidden;
         }
 
-        .trainer-image::before {
-            content: '👤';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 6rem;
-            opacity: 0.2;
+        .trainer-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
+        .trainer-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.45) 100%);
+            pointer-events: none;
+        }
+
+        .trainer-card:hover .trainer-image img {
+            transform: scale(1.06);
+        }
         .trainer-info {
             padding: 2rem;
         }
@@ -721,7 +729,6 @@
             border-color: var(--accent-gold);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
-
         .blog-image {
             width: 100%;
             height: 250px;
@@ -730,16 +737,25 @@
             overflow: hidden;
         }
 
-        .blog-image::before {
-            content: '📰';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 4rem;
-            opacity: 0.2;
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
+        .blog-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.45) 100%);
+            pointer-events: none;
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.06);
+        }
         .blog-content {
             padding: 2rem;
         }
@@ -1547,7 +1563,9 @@
         </div>
         <div class="trainers-grid">
             <div class="trainer-card fade-in">
-                <div class="trainer-image"></div>
+                <div class="trainer-image">
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=900&h=1200&q=80" alt="Marcus Steel, Head Performance Coach" loading="lazy" decoding="async">
+                </div>
                 <div class="trainer-info">
                     <h3 class="trainer-name">Marcus Steel</h3>
                     <p class="trainer-title">Head Performance Coach</p>
@@ -1563,7 +1581,9 @@
             </div>
 
             <div class="trainer-card fade-in">
-                <div class="trainer-image"></div>
+                <div class="trainer-image">
+                    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&h=1200&q=80" alt="Sarah Phoenix, Transformation Specialist" loading="lazy" decoding="async">
+                </div>
                 <div class="trainer-info">
                     <h3 class="trainer-name">Sarah Phoenix</h3>
                     <p class="trainer-title">Transformation Specialist</p>
@@ -1579,7 +1599,9 @@
             </div>
 
             <div class="trainer-card fade-in">
-                <div class="trainer-image"></div>
+                <div class="trainer-image">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&h=1200&q=80" alt="David Titan, Athletic Performance Director" loading="lazy" decoding="async">
+                </div>
                 <div class="trainer-info">
                     <h3 class="trainer-name">David Titan</h3>
                     <p class="trainer-title">Athletic Performance Director</p>
@@ -1607,7 +1629,9 @@
         </div>
         <div class="blog-grid">
             <article class="blog-card fade-in">
-                <div class="blog-image"></div>
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=750&q=80" alt="Athlete performing barbell training in a gym" loading="lazy" decoding="async">
+                </div>
                 <div class="blog-content">
                     <span class="blog-category">Training</span>
                     <h3 class="blog-title">The Science of Progressive Overload: Building Strength That Lasts</h3>
@@ -1622,7 +1646,9 @@
             </article>
 
             <article class="blog-card fade-in">
-                <div class="blog-image"></div>
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&h=750&q=80" alt="Healthy performance nutrition meal prep on a table" loading="lazy" decoding="async">
+                </div>
                 <div class="blog-content">
                     <span class="blog-category">Nutrition</span>
                     <h3 class="blog-title">Metabolic Flexibility: The Key to Sustainable Body Composition</h3>
@@ -1637,7 +1663,9 @@
             </article>
 
             <article class="blog-card fade-in">
-                <div class="blog-image"></div>
+                <div class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&h=750&q=80" alt="Athlete performing explosive training with battle ropes" loading="lazy" decoding="async">
+                </div>
                 <div class="blog-content">
                     <span class="blog-category">Performance</span>
                     <h3 class="blog-title">Athletic Power Development: From Theory to Practice</h3>
@@ -1962,3 +1990,5 @@
     </script>
 </body>
 </html>
+
+
