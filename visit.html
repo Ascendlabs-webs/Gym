@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit the gym — APEX Performance</title>
+  <meta name="description" content="APEX Performance is on Performance Drive, Downtown District. Weekday, weekend and 24/7 member access hours plus directions.">
+  <meta name="theme-color" content="#0037B0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Visit the gym — APEX Performance">
+  <meta property="og:description" content="APEX Performance is on Performance Drive, Downtown District. Weekday, weekend and 24/7 member access hours plus directions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Lexend:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="h-1 w-full bg-light-secondary-container"></div>
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="wrap max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-6 site-header__inner">
+        <a href="index.html" class="site-brand inline-flex items-center gap-2.5 text-light-on-surface">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight">APEX Performance</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-6 site-nav">
+          <a href="programs.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Programs</a>
+          <a href="gym-floor.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Gym floor</a>
+          <a href="coaching.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Coaching</a>
+          <a href="visit.html" aria-current="page" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Visit</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 rounded-full tabular-nums site-badge">
+            24/7 Member Access
+          </span>
+          <!-- COMPONENT: button-primary -->
+          <a href="book-trial.html" class="site-header__cta inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-lg">Book a trial</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="mobile-menu-btn h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="mobile-nav border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <a href="gym-floor.html" class="font-label text-label-lg text-light-on-surface">The gym floor</a>
+        <a href="programs.html" class="font-label text-label-lg text-light-on-surface">Programs and pricing</a>
+        <a href="coaching.html" class="font-label text-label-lg text-light-on-surface">The coaching team</a>
+        <a href="book-trial.html" class="font-label text-label-lg text-light-on-surface">Book a trial</a>
+        <a href="visit.html" aria-current="page" class="font-label text-label-lg text-light-on-surface">Visit &amp; hours</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Visit & Hours -->
+      <section id="visit" class="py-section bg-light-surface">
+        <div class="visit-grid wrap max-w-7xl mx-auto px-gutter-lg grid grid-cols-12 gap-8 items-stretch">
+          <div class="col-span-5 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6 gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-sm text-light-secondary">Visit the gym</span>
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Performance Drive, Downtown District</h1>
+              <a href="tel:+15551234567" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums hover:text-light-primary">+1 (555) 123-4567</a>
+            </div>
+
+            <dl class="flex flex-col gap-3 border-t border-b border-light-outline-variant py-4">
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-light-on-surface-variant">Monday to Friday</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">05:00 – 23:00</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-light-on-surface-variant">Saturday and Sunday</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">07:00 – 21:00</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-light-on-surface-variant">24/7 access</dt>
+                <dd class="font-mono text-mono-md text-light-primary">Available to members</dd>
+              </div>
+            </dl>
+
+            <a href="https://www.openstreetmap.org/search?query=Performance%20Drive%2C%20Downtown%20District" target="_blank" rel="noopener" class="inline-flex items-center gap-2 w-fit rounded-sm border border-light-outline-variant bg-light-surface-container-low px-4 py-2 text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+              <span class="font-label text-label-lg">Get directions</span>
+            </a>
+          </div>
+
+          <div class="visit-photo col-span-7 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+            <img src="assets/img/gym-turf.webp" loading="lazy" decoding="async" width="1376" height="768" alt="APEX Performance Downtown training floor and sprint turf" class="w-full h-full min-h-[320px] object-cover">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+  </div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

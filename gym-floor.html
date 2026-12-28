@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The gym floor — APEX Performance</title>
+  <meta name="description" content="Olympic lifting platforms, a 30-meter sprint turf and a recovery studio across Downtown and Westside.">
+  <meta name="theme-color" content="#0037B0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The gym floor — APEX Performance">
+  <meta property="og:description" content="Olympic lifting platforms, a 30-meter sprint turf and a recovery studio across Downtown and Westside.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Lexend:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="h-1 w-full bg-light-secondary-container"></div>
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="wrap max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-6 site-header__inner">
+        <a href="index.html" class="site-brand inline-flex items-center gap-2.5 text-light-on-surface">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight">APEX Performance</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-6 site-nav">
+          <a href="programs.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Programs</a>
+          <a href="gym-floor.html" aria-current="page" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Gym floor</a>
+          <a href="coaching.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Coaching</a>
+          <a href="visit.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Visit</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 rounded-full tabular-nums site-badge">
+            24/7 Member Access
+          </span>
+          <!-- COMPONENT: button-primary -->
+          <a href="book-trial.html" class="site-header__cta inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-lg">Book a trial</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="mobile-menu-btn h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="mobile-nav border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <a href="gym-floor.html" aria-current="page" class="font-label text-label-lg text-light-on-surface">The gym floor</a>
+        <a href="programs.html" class="font-label text-label-lg text-light-on-surface">Programs and pricing</a>
+        <a href="coaching.html" class="font-label text-label-lg text-light-on-surface">The coaching team</a>
+        <a href="book-trial.html" class="font-label text-label-lg text-light-on-surface">Book a trial</a>
+        <a href="visit.html" class="font-label text-label-lg text-light-on-surface">Visit &amp; hours</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Gym Floor Showcase (Interactive Zone Tabs) -->
+      <section id="gym-floor" class="py-section border-b border-light-outline-variant bg-light-surface">
+        <div class="wrap max-w-7xl mx-auto px-gutter-lg flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 bg-light-secondary-container rounded-full"></span>
+            <hr class="flex-1 border-light-outline-variant">
+          </div>
+          <div class="floor-head flex items-end justify-between gap-6">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-display-md text-light-on-surface">The gym floor</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Purpose-built training zones across Downtown and Westside with competition-grade hardware.
+              </p>
+            </div>
+            <a href="coaching.html" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1">
+              <span>Meet the coaches</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- COMPONENT: tabs-with-icon -->
+          <div class="flex flex-col gap-4">
+            <div role="tablist" aria-label="Gym floor zones" class="floor-tabs inline-flex flex-wrap items-center gap-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low p-1 w-fit">
+              <button type="button" role="tab" id="tab-lifting" aria-selected="true" aria-controls="panel-lifting" tabindex="0" data-zone-tab="lifting" class="inline-flex items-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+                <span class="font-label text-label-lg">Lifting bays</span>
+              </button>
+              <button type="button" role="tab" id="tab-turf" aria-selected="false" aria-controls="panel-turf" tabindex="-1" data-zone-tab="turf" class="inline-flex items-center gap-2 rounded-sm px-4 py-2 text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sprint</span>
+                <span class="font-label text-label-lg">Sprint turf</span>
+              </button>
+              <button type="button" role="tab" id="tab-recovery" aria-selected="false" aria-controls="panel-recovery" tabindex="-1" data-zone-tab="recovery" class="inline-flex items-center gap-2 rounded-sm px-4 py-2 text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">self_improvement</span>
+                <span class="font-label text-label-lg">Recovery studio</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Lifting Bays -->
+            <div role="tabpanel" id="panel-lifting" aria-labelledby="tab-lifting" data-zone-panel="lifting" class="floor-panel grid grid-cols-12 gap-6 items-stretch">
+              <div class="col-span-8 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+                <img src="assets/img/gym-lifting.webp" loading="lazy" decoding="async" width="1376" height="768" alt="Olympic lifting platforms and power racks at APEX Performance" class="floor-img w-full h-[360px] object-cover">
+              </div>
+              <article class="col-span-4 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-light-secondary">Zone 01 · Strength Floor</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Olympic lifting platforms</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Eight competition-grade Eleiko bays with shock-absorbing oak inserts, calibrated bumper plates, and dedicated squat racks.
+                  </p>
+                </div>
+                <dl class="grid grid-cols-2 gap-3 pt-4 border-t border-light-outline-variant">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Platforms</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">8 Bays</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Max load</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">500 kg</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <!-- Panel 2: Sprint Turf -->
+            <div role="tabpanel" id="panel-turf" aria-labelledby="tab-turf" data-zone-panel="turf" hidden class="floor-panel grid grid-cols-12 gap-6 items-stretch">
+              <div class="col-span-8 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+                <img src="assets/img/gym-turf.webp" loading="lazy" decoding="async" width="1376" height="768" alt="Indoor sprint turf track with sleds and kettlebells" class="floor-img w-full h-[360px] object-cover">
+              </div>
+              <article class="col-span-4 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-light-secondary">Zone 02 · Conditioning Lane</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">30-meter sprint turf</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Dedicated speed and metabolic conditioning lane outfitted with prowler sleds, cast-iron kettlebells, and plyometric boxes.
+                  </p>
+                </div>
+                <dl class="grid grid-cols-2 gap-3 pt-4 border-t border-light-outline-variant">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Track length</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">30 m</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Ergs &amp; sleds</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">12 Stations</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <!-- Panel 3: Recovery Studio -->
+            <div role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" data-zone-panel="recovery" hidden class="floor-panel grid grid-cols-12 gap-6 items-stretch">
+              <div class="col-span-8 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+                <img src="assets/img/gym-recovery.webp" loading="lazy" decoding="async" width="1376" height="768" alt="Recovery and mobility studio at APEX Performance" class="floor-img w-full h-[360px] object-cover">
+              </div>
+              <article class="col-span-4 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-light-secondary">Zone 03 · Mobility &amp; Care</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Recovery &amp; mobility studio</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Quiet soft-tissue therapy bays, compression sleeves, and guided joint-prep stations to keep training volume sustainable.
+                  </p>
+                </div>
+                <dl class="grid grid-cols-2 gap-3 pt-4 border-t border-light-outline-variant">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Therapy bays</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">4 Rooms</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Body scan</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">Weekly</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+  </div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

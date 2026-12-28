@@ -9,6 +9,11 @@
   text-decoration: none;
 }
 
+.site-nav a[aria-current="page"],
+.mobile-nav a[aria-current="page"] {
+  color: #0037b0;
+}
+
 @media (max-width: 900px) {
   html {
     scroll-padding-top: 64px;
@@ -259,6 +264,15 @@
     gap: 4px 16px;
     padding-top: 14px;
     padding-bottom: 14px;
+  }
+
+  /* Home */
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-cta {
+    padding: 20px;
   }
 }
 

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The coaching team — APEX Performance</title>
+  <meta name="description" content="Olympic lifting, transformation and athletic performance specialists, with 50+ trainers on staff.">
+  <meta name="theme-color" content="#0037B0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="The coaching team — APEX Performance">
+  <meta property="og:description" content="Olympic lifting, transformation and athletic performance specialists, with 50+ trainers on staff.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Lexend:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="h-1 w-full bg-light-secondary-container"></div>
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="wrap max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-6 site-header__inner">
+        <a href="index.html" class="site-brand inline-flex items-center gap-2.5 text-light-on-surface">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight">APEX Performance</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-6 site-nav">
+          <a href="programs.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Programs</a>
+          <a href="gym-floor.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Gym floor</a>
+          <a href="coaching.html" aria-current="page" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Coaching</a>
+          <a href="visit.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Visit</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 rounded-full tabular-nums site-badge">
+            24/7 Member Access
+          </span>
+          <!-- COMPONENT: button-primary -->
+          <a href="book-trial.html" class="site-header__cta inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-lg">Book a trial</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="mobile-menu-btn h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="mobile-nav border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <a href="gym-floor.html" class="font-label text-label-lg text-light-on-surface">The gym floor</a>
+        <a href="programs.html" class="font-label text-label-lg text-light-on-surface">Programs and pricing</a>
+        <a href="coaching.html" aria-current="page" class="font-label text-label-lg text-light-on-surface">The coaching team</a>
+        <a href="book-trial.html" class="font-label text-label-lg text-light-on-surface">Book a trial</a>
+        <a href="visit.html" class="font-label text-label-lg text-light-on-surface">Visit &amp; hours</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Coaching Team (Portraits + Expandable Specialties) -->
+      <section id="coaching" class="py-section border-b border-light-outline-variant bg-light-surface">
+        <div class="wrap max-w-7xl mx-auto px-gutter-lg flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 bg-light-secondary-container rounded-full"></span>
+            <hr class="flex-1 border-light-outline-variant">
+          </div>
+          <div class="flex flex-col gap-1 max-w-2xl">
+            <h1 class="font-headline text-display-md text-light-on-surface">The coaching team</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Olympic lifting, transformation and athletic performance specialists, with 50+ trainers on staff.
+            </p>
+          </div>
+
+          <div class="coach-grid grid grid-cols-3 gap-6 items-stretch">
+            <!-- Coach 1: Marcus Steel -->
+            <article class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div>
+                <div class="coach-photo h-72 w-full overflow-hidden bg-light-surface-container border-b-2 border-light-primary">
+                  <img src="assets/img/coach-marcus.webp" loading="lazy" decoding="async" width="896" height="1200" alt="Marcus Steel, Head Performance Coach" class="h-full w-full object-cover object-top">
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-mono text-mono-sm text-light-primary bg-light-surface-variant px-2 py-0.5 rounded-sm w-fit">Head performance coach</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Marcus Steel</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    A CSCS with a master&#39;s in exercise science and 15 years coaching strength.
+                  </p>
+                  <hr class="border-light-outline-variant my-1">
+                  <button type="button" data-bio-toggle="bio-marcus" aria-expanded="false" class="w-fit inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span class="font-label text-label-md">View specialties</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="bio-marcus" hidden class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Focus: Barbell periodization, Olympic lifts, powerlifting peaking</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">Availability: Mon–Fri 06:00–14:00</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                <button type="button" data-select-coach="Marcus Steel" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Train with Marcus</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Coach 2: Sarah Phoenix -->
+            <article class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div>
+                <div class="coach-photo h-72 w-full overflow-hidden bg-light-surface-container border-b-2 border-light-secondary-container">
+                  <img src="assets/img/coach-sarah.webp" loading="lazy" decoding="async" width="896" height="1200" alt="Sarah Phoenix, Transformation Specialist" class="h-full w-full object-cover object-top">
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-mono text-mono-sm text-light-secondary bg-light-secondary/10 px-2 py-0.5 rounded-sm w-fit">Transformation specialist</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Sarah Phoenix</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    A former competitive athlete coaching fat loss, conditioning and HIIT.
+                  </p>
+                  <hr class="border-light-outline-variant my-1">
+                  <button type="button" data-bio-toggle="bio-sarah" aria-expanded="false" class="w-fit inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span class="font-label text-label-md">View specialties</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="bio-sarah" hidden class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Focus: Body recomposition, metabolic conditioning, nutrition</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">Availability: Mon–Sat 07:00–16:00</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                <button type="button" data-select-coach="Sarah Phoenix" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Train with Sarah</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Coach 3: David Titan -->
+            <article class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div>
+                <div class="coach-photo h-72 w-full overflow-hidden bg-light-surface-container border-b-2 border-light-tertiary">
+                  <img src="assets/img/coach-david.webp" loading="lazy" decoding="async" width="896" height="1200" alt="David Titan, Athletic Performance Director" class="h-full w-full object-cover object-top">
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-mono text-mono-sm text-light-tertiary bg-light-tertiary/10 px-2 py-0.5 rounded-sm w-fit">Athletic performance director</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface">David Titan</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    A background with pro sports teams in speed, power and agility.
+                  </p>
+                  <hr class="border-light-outline-variant my-1">
+                  <button type="button" data-bio-toggle="bio-david" aria-expanded="false" class="w-fit inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span class="font-label text-label-md">View specialties</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="bio-david" hidden class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Focus: Sprint mechanics, plyometrics, return-to-sport</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">Availability: Tue–Sat 10:00–19:00</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                <button type="button" data-select-coach="David Titan" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Train with David</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+  </div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

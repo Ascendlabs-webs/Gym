@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs and pricing — APEX Performance</title>
+  <meta name="description" content="Six training programs for strength, conditioning and recovery, with monthly pricing from $79. Select a track to pre-fill your trial session.">
+  <meta name="theme-color" content="#0037B0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Programs and pricing — APEX Performance">
+  <meta property="og:description" content="Six training programs for strength, conditioning and recovery, with monthly pricing from $79. Select a track to pre-fill your trial session.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Lexend:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/responsive.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="h-1 w-full bg-light-secondary-container"></div>
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="wrap max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-6 site-header__inner">
+        <a href="index.html" class="site-brand inline-flex items-center gap-2.5 text-light-on-surface">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight">APEX Performance</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-6 site-nav">
+          <a href="programs.html" aria-current="page" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Programs</a>
+          <a href="gym-floor.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Gym floor</a>
+          <a href="coaching.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Coaching</a>
+          <a href="visit.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Visit</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 rounded-full tabular-nums site-badge">
+            24/7 Member Access
+          </span>
+          <!-- COMPONENT: button-primary -->
+          <a href="book-trial.html" class="site-header__cta inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-lg">Book a trial</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="mobile-menu-btn h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="mobile-nav border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <a href="gym-floor.html" class="font-label text-label-lg text-light-on-surface">The gym floor</a>
+        <a href="programs.html" aria-current="page" class="font-label text-label-lg text-light-on-surface">Programs and pricing</a>
+        <a href="coaching.html" class="font-label text-label-lg text-light-on-surface">The coaching team</a>
+        <a href="book-trial.html" class="font-label text-label-lg text-light-on-surface">Book a trial</a>
+        <a href="visit.html" class="font-label text-label-lg text-light-on-surface">Visit &amp; hours</a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Programs & Pricing (Filterable Compact Grid) -->
+      <section id="programs" class="py-section border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="wrap max-w-7xl mx-auto px-gutter-lg flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 bg-light-primary rounded-full"></span>
+            <hr class="flex-1 border-light-outline-variant">
+          </div>
+          <div class="programs-head flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-display-md text-light-on-surface">Programs and pricing</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Six programs, one coaching team. Select a track to pre-fill your trial session.
+              </p>
+            </div>
+
+            <!-- COMPONENT: tabs-horizontal -->
+            <div>
+              <div role="tablist" aria-label="Program categories" class="inline-flex flex-wrap items-center gap-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-1">
+                <button type="button" role="tab" aria-selected="true" data-program-filter="all" class="rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-md">All (6)</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-program-filter="strength" class="rounded-sm px-3.5 py-1.5 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Strength &amp; sport</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-program-filter="conditioning" class="rounded-sm px-3.5 py-1.5 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Conditioning &amp; groups</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-program-filter="recovery" class="rounded-sm px-3.5 py-1.5 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Body &amp; recovery</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 items-stretch" id="program-grid">
+            <!-- Program 1 -->
+            <article data-category="strength" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-primary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-primary bg-light-surface-variant px-2 py-0.5 rounded-sm w-fit">Strength and sport</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Strength Mastery</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums whitespace-nowrap">$149/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Progressive overload and compound lifts, programmed for you.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">4 sessions / wk</span>
+                <button type="button" data-select-program="Strength Mastery" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 2 -->
+            <article data-category="strength" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-primary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-primary bg-light-surface-variant px-2 py-0.5 rounded-sm w-fit">Strength and sport</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Athletic Development</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums whitespace-nowrap">$179/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Speed, agility and plyometrics for competition.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Speed &amp; power lab</span>
+                <button type="button" data-select-program="Athletic Development" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 3 -->
+            <article data-category="conditioning" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-secondary-container bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-secondary bg-light-secondary/10 px-2 py-0.5 rounded-sm w-fit">Conditioning and groups</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Performance Conditioning</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap">$129/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Metabolic conditioning and energy-system development.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Heart-rate zoned</span>
+                <button type="button" data-select-program="Performance Conditioning" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 4 -->
+            <article data-category="conditioning" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-secondary-container bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-secondary bg-light-secondary/10 px-2 py-0.5 rounded-sm w-fit">Conditioning and groups</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Group Performance</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap">$89/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance">
+                  Small-group coaching and a team that holds you to it.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Max 10 athletes</span>
+                <button type="button" data-select-program="Group Performance" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 5 -->
+            <article data-category="recovery" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-tertiary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-tertiary bg-light-tertiary/10 px-2 py-0.5 rounded-sm w-fit">Body and recovery</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Body Transformation</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-tertiary tabular-nums whitespace-nowrap">$299/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Body composition analysis, custom nutrition and weekly checks.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">1-on-1 check-ins</span>
+                <button type="button" data-select-program="Body Transformation" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 6 -->
+            <article data-category="recovery" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-tertiary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-tertiary bg-light-tertiary/10 px-2 py-0.5 rounded-sm w-fit">Body and recovery</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Recovery &amp; Mobility</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-tertiary tabular-nums whitespace-nowrap">$79/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Mobility work, soft tissue therapy and injury prevention.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">All-access add-on</span>
+                <button type="button" data-select-program="Recovery &amp; Mobility" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+  </div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
