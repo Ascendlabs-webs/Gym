@@ -1,1994 +1,307 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEX Performance - Elite Fitness Training</title>
-    <meta name="description" content="Premium fitness training facility offering elite programs, world-class trainers, and results-driven performance coaching.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-dark: #0a0a0a;
-            --secondary-dark: #1a1a1a;
-            --accent-gold: #d4af37;
-            --accent-red: #dc143c;
-            --text-primary: #ffffff;
-            --text-secondary: #b0b0b0;
-            --border-subtle: rgba(255, 255, 255, 0.1);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Rajdhani', sans-serif;
-            background: var(--primary-dark);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-subtle);
-            transition: all 0.4s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(10, 10, 10, 0.98);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2rem;
-            letter-spacing: 3px;
-            color: var(--accent-gold);
-            text-decoration: none;
-            position: relative;
-        }
-
-        .logo::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-red);
-            transition: width 0.3s ease;
-        }
-
-        .logo:hover::after {
-            width: 100%;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::before {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--accent-gold);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-gold);
-        }
-
-        .nav-links a:hover::before {
-            width: 100%;
-        }
-
-        .nav-cta {
-            background: var(--accent-red);
-            padding: 0.8rem 2rem;
-            border: none;
-            color: white;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-cta::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent-gold);
-            transition: left 0.3s ease;
-            z-index: -1;
-        }
-
-        .nav-cta:hover::before {
-            left: 0;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(220, 20, 60, 0.4);
-        }
-
-        /* Mobile Menu Toggle */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
-
-        .menu-toggle span {
-            width: 30px;
-            height: 3px;
-            background: var(--accent-gold);
-            transition: all 0.3s ease;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-            z-index: 1;
-        }
-
-        .hero-background::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 50%, rgba(220, 20, 60, 0.15) 0%, transparent 50%);
-            animation: pulse 8s ease-in-out infinite;
-        }
-
-        .hero-background::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.5;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            max-width: 1200px;
-            padding: 0 2rem;
-            animation: heroFadeIn 1.2s ease-out;
-        }
-
-        @keyframes heroFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(4rem, 12vw, 9rem);
-            line-height: 0.9;
-            letter-spacing: 8px;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: titleSlide 1s ease-out 0.3s both;
-        }
-
-        @keyframes titleSlide {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .hero-subtitle {
-            font-family: 'Oswald', sans-serif;
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
-            font-weight: 300;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-            animation: subtitleFade 1s ease-out 0.6s both;
-        }
-
-        @keyframes subtitleFade {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        .hero-cta-group {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: ctaFade 1s ease-out 0.9s both;
-        }
-
-        @keyframes ctaFade {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .cta-primary, .cta-secondary {
-            padding: 1.2rem 3rem;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .cta-primary {
-            background: var(--accent-red);
-            color: white;
-            box-shadow: 0 0 30px rgba(220, 20, 60, 0.3);
-        }
-
-        .cta-primary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent-gold);
-            transition: left 0.4s ease;
-            z-index: -1;
-        }
-
-        .cta-primary:hover::before {
-            left: 0;
-        }
-
-        .cta-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 40px rgba(220, 20, 60, 0.5);
-        }
-
-        .cta-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid var(--accent-gold);
-        }
-
-        .cta-secondary::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent-gold);
-            transition: left 0.4s ease;
-            z-index: -1;
-        }
-
-        .cta-secondary:hover::before {
-            left: 0;
-        }
-
-        .cta-secondary:hover {
-            color: var(--primary-dark);
-            transform: translateY(-3px);
-        }
-
-        /* Metrics Section */
-        .metrics {
-            background: var(--secondary-dark);
-            padding: 5rem 2rem;
-            border-top: 1px solid var(--border-subtle);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .metrics-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 4rem;
-        }
-
-        .metric-item {
-            text-align: center;
-            position: relative;
-            padding: 2rem;
-            transition: transform 0.3s ease;
-        }
-
-        .metric-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: var(--accent-gold);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .metric-item:hover {
-            transform: translateY(-5px);
-        }
-
-        .metric-item:hover::before {
-            opacity: 1;
-        }
-
-        .metric-number {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 4rem;
-            color: var(--accent-gold);
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        .metric-label {
-            font-size: 1rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            font-weight: 600;
-        }
-
-        /* Section Styling */
-        section {
-            padding: 8rem 2rem;
-        }
-
-        .section-header {
-            max-width: 1400px;
-            margin: 0 auto 5rem;
-            text-align: center;
-        }
-
-        .section-subtitle {
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .section-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3rem, 8vw, 5rem);
-            letter-spacing: 4px;
-            line-height: 1;
-            margin-bottom: 1.5rem;
-        }
-
-        .section-description {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto;
-            line-height: 1.8;
-        }
-
-        /* Programs Section */
-        #programs {
-            background: var(--primary-dark);
-        }
-
-        .programs-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-        }
-
-        .program-card {
-            background: var(--secondary-dark);
-            border: 1px solid var(--border-subtle);
-            padding: 3rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            cursor: pointer;
-        }
-
-        .program-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
-            transition: left 0.6s ease;
-        }
-
-        .program-card:hover::before {
-            left: 100%;
-        }
-
-        .program-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .program-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .program-icon::after {
-            content: '';
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            bottom: -5px;
-            left: -5px;
-            background: inherit;
-            filter: blur(15px);
-            opacity: 0.4;
-            z-index: -1;
-        }
-
-        .program-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .program-description {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .program-features {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .program-features li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .program-features li::before {
-            content: '▸';
-            color: var(--accent-gold);
-            font-weight: bold;
-        }
-
-        .program-link {
-            display: inline-block;
-            color: var(--accent-gold);
-            text-decoration: none;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .program-link:hover {
-            gap: 1rem;
-            transform: translateX(10px);
-        }
-
-        .program-link::after {
-            content: '→';
-            margin-left: 0.5rem;
-            transition: margin-left 0.3s ease;
-        }
-
-        .program-link:hover::after {
-            margin-left: 1rem;
-        }
-
-        /* Trainers Section */
-        #trainers {
-            background: var(--secondary-dark);
-        }
-
-        .trainers-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-        }
-
-        .trainer-card {
-            position: relative;
-            overflow: hidden;
-            background: var(--primary-dark);
-            border: 1px solid var(--border-subtle);
-            transition: all 0.4s ease;
-        }
-
-        .trainer-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-            border-color: var(--accent-gold);
-        }
-        .trainer-image {
-            width: 100%;
-            height: 400px;
-            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .trainer-image img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .trainer-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.45) 100%);
-            pointer-events: none;
-        }
-
-        .trainer-card:hover .trainer-image img {
-            transform: scale(1.06);
-        }
-        .trainer-info {
-            padding: 2rem;
-        }
-
-        .trainer-name {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .trainer-title {
-            color: var(--accent-gold);
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-        }
-
-        .trainer-bio {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .trainer-specialties {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .specialty-tag {
-            padding: 0.5rem 1rem;
-            background: rgba(212, 175, 55, 0.1);
-            border: 1px solid var(--accent-gold);
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-        }
-
-        /* Blog Section */
-        #blog {
-            background: var(--primary-dark);
-        }
-
-        .blog-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-        }
-
-        .blog-card {
-            background: var(--secondary-dark);
-            border: 1px solid var(--border-subtle);
-            overflow: hidden;
-            transition: all 0.4s ease;
-            cursor: pointer;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-        .blog-image {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .blog-image img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .blog-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.45) 100%);
-            pointer-events: none;
-        }
-
-        .blog-card:hover .blog-image img {
-            transform: scale(1.06);
-        }
-        .blog-content {
-            padding: 2rem;
-        }
-
-        .blog-category {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            background: var(--accent-red);
-            color: white;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .blog-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            line-height: 1.3;
-        }
-
-        .blog-excerpt {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .blog-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-        }
-
-        /* Locations Section */
-        #locations {
-            background: var(--secondary-dark);
-        }
-
-        .locations-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 3rem;
-        }
-
-        .location-card {
-            background: var(--primary-dark);
-            border: 1px solid var(--border-subtle);
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .location-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-        }
-
-        .location-map {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
-            position: relative;
-        }
-
-        .location-map::before {
-            content: '📍';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 4rem;
-            opacity: 0.2;
-        }
-
-        .location-info {
-            padding: 2rem;
-        }
-
-        .location-name {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .location-address {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .location-hours {
-            padding: 1.5rem;
-            background: rgba(212, 175, 55, 0.05);
-            border-left: 3px solid var(--accent-gold);
-            margin-bottom: 1.5rem;
-        }
-
-        .location-hours h4 {
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            margin-bottom: 0.5rem;
-        }
-
-        .location-contact {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-btn {
-            padding: 0.8rem 1.5rem;
-            background: transparent;
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 0.85rem;
-        }
-
-        .contact-btn:hover {
-            background: var(--accent-gold);
-            color: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        /* Testimonials Section */
-        #testimonials {
-            background: var(--primary-dark);
-        }
-
-        .testimonials-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-        }
-
-        .testimonial-card {
-            background: var(--secondary-dark);
-            border: 1px solid var(--border-subtle);
-            padding: 3rem;
-            position: relative;
-            transition: all 0.4s ease;
-        }
-
-        .testimonial-card::before {
-            content: '"';
-            position: absolute;
-            top: 1rem;
-            left: 2rem;
-            font-size: 8rem;
-            color: var(--accent-gold);
-            opacity: 0.1;
-            font-family: Georgia, serif;
-            line-height: 1;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
-
-        .testimonial-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .author-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .author-info h4 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-        }
-
-        .author-info p {
-            font-size: 0.9rem;
-            color: var(--accent-gold);
-            letter-spacing: 1px;
-        }
-
-        .testimonial-rating {
-            display: flex;
-            gap: 0.3rem;
-            margin-top: 0.5rem;
-        }
-
-        .testimonial-rating span {
-            color: var(--accent-gold);
-            font-size: 1.2rem;
-        }
-
-        /* Lead Capture Section */
-        #join {
-            background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
-            padding: 8rem 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        #join::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-
-        .join-container {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-        }
-
-        .join-container h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(3rem, 8vw, 5rem);
-            letter-spacing: 4px;
-            margin-bottom: 1.5rem;
-            color: var(--primary-dark);
-        }
-
-        .join-container p {
-            font-size: 1.2rem;
-            margin-bottom: 3rem;
-            color: rgba(10, 10, 10, 0.8);
-        }
-
-        .lead-form {
-            display: flex;
-            gap: 1rem;
-            max-width: 600px;
-            margin: 0 auto;
-            flex-wrap: wrap;
-        }
-
-        .lead-form input {
-            flex: 1;
-            min-width: 250px;
-            padding: 1.2rem 1.5rem;
-            background: rgba(255, 255, 255, 0.95);
-            border: none;
-            font-size: 1rem;
-            color: var(--primary-dark);
-            font-family: 'Rajdhani', sans-serif;
-        }
-
-        .lead-form input::placeholder {
-            color: rgba(10, 10, 10, 0.5);
-        }
-
-        .lead-form button {
-            padding: 1.2rem 3rem;
-            background: var(--primary-dark);
-            border: none;
-            color: white;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Rajdhani', sans-serif;
-        }
-
-        .lead-form button:hover {
-            background: var(--secondary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Contact Section */
-        #contact {
-            background: var(--secondary-dark);
-            padding: 8rem 2rem;
-        }
-
-        .contact-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-        }
-
-        .contact-info h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 3rem;
-            letter-spacing: 3px;
-            margin-bottom: 2rem;
-        }
-
-        .contact-info p {
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
-
-        .contact-details {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-        }
-
-        .contact-item-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .contact-item-content h4 {
-            font-size: 1rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-item-content p {
-            margin: 0;
-            font-size: 1rem;
-        }
-
-        .contact-form-container {
-            background: var(--primary-dark);
-            padding: 3rem;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .contact-form-container h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            background: var(--secondary-dark);
-            border: 1px solid var(--border-subtle);
-            color: white;
-            font-size: 1rem;
-            font-family: 'Rajdhani', sans-serif;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .form-submit {
-            width: 100%;
-            padding: 1.2rem;
-            background: var(--accent-red);
-            border: none;
-            color: white;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Rajdhani', sans-serif;
-        }
-
-        .form-submit:hover {
-            background: var(--accent-gold);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary-dark);
-            border-top: 1px solid var(--border-subtle);
-            padding: 4rem 2rem 2rem;
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-section h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.3rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            color: var(--accent-gold);
-        }
-
-        .footer-section p,
-        .footer-section a {
-            color: var(--text-secondary);
-            line-height: 2;
-            text-decoration: none;
-            display: block;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: var(--accent-gold);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            width: 45px;
-            height: 45px;
-            border: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            font-size: 1.2rem;
-        }
-
-        .social-links a:hover {
-            border-color: var(--accent-gold);
-            background: var(--accent-gold);
-            color: var(--primary-dark);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border-subtle);
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .programs-grid,
-            .trainers-grid,
-            .blog-grid {
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            }
-
-            .locations-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-container {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 80px);
-                background: rgba(10, 10, 10, 0.98);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 2rem;
-                transition: left 0.4s ease;
-                z-index: 999;
-            }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .menu-toggle.active span:nth-child(1) {
-                transform: rotate(45deg) translate(8px, 8px);
-            }
-
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-
-            .menu-toggle.active span:nth-child(3) {
-                transform: rotate(-45deg) translate(7px, -7px);
-            }
-
-            .hero-cta-group {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .cta-primary,
-            .cta-secondary {
-                width: 100%;
-                text-align: center;
-            }
-
-            .metrics-container {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 2rem;
-            }
-
-            .programs-grid,
-            .trainers-grid,
-            .blog-grid,
-            .testimonials-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .lead-form {
-                flex-direction: column;
-            }
-
-            .lead-form input,
-            .lead-form button {
-                width: 100%;
-            }
-
-            section {
-                padding: 5rem 1.5rem;
-            }
-        }
-
-        /* Scroll Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Loading Animation */
-        @keyframes shimmer {
-            0% { background-position: -1000px 0; }
-            100% { background-position: 1000px 0; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX Performance: strength and conditioning gym in Downtown</title>
+<meta name="description" content="Elite coaching, premium equipment and 24/7 access at APEX Performance on Performance Drive, Downtown District. Book a trial session.">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<meta name="theme-color" content="#f3f1ec">
+<meta property="og:title" content="APEX Performance: strength and conditioning gym in Downtown">
+<meta property="og:description" content="Elite coaching, premium equipment and 24/7 access at APEX Performance, Downtown District.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- <link rel="canonical" href="https://ascendlabs-webs.github.io/Gym/"> -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..600&family=Figtree:wght@400..600&display=swap">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f3f1ec; --p-surface: #e6e2d9; --p-ink: #1d2530; --p-muted: #5a6270;
+  --p-accent: #2c5877; --p-accent-ink: #ffffff; --p-action: #2c5877; --p-action-ink: #ffffff;
+  --p-inv-bg: #1d2530; --p-inv-surface: #29313b; --p-inv-ink: #f3f1ec; --p-inv-muted: #9a9d9f;
+  --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d2530; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d2530;
+  --font-display: "Gabarito", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.03em;
+  --g-alt: var(--p-surface);
+}
+.type-moment { margin: 6px 0 0; font: var(--display-weight) clamp(48px, 6vw, 92px)/1.02 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+.type-moment a { display: block; background: none; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .04em; text-underline-offset: .08em; transition: text-decoration-color .2s ease; }
+.type-moment a:hover, .type-moment a:focus-visible { text-decoration-color: currentColor; }
+.visit--card { background: var(--g-alt); }
+.visit-split { gap: 24px; margin-top: 20px; }
+.visit__open { color: var(--ink); font-weight: 500; }
+.visit__open:empty { display: none; }
+.visit__address a, .visit__tel a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.hours dd { white-space: nowrap; }
+.visit__tel { margin-top: 4px; }
+.visit__directions { margin-top: 4px; }
+.offer-head, .floor-head { align-items: end; margin-bottom: 56px; }
+.offer-aside { margin: 0; font-size: 16px; line-height: 1.4; color: var(--muted); text-align: right; }
+.offer-aside .link { color: var(--ink); margin-left: 8px; }
+.offer-groups { row-gap: 32px; }
+.offer-groups .t-label { color: var(--ink); margin-bottom: 12px; }
+.rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; }
+.offer-strip { margin-top: 56px; }
+#floor { overflow: clip; }
+#floor .pl-bleed { width: auto; height: 560px; margin: 0 calc(50% - 50vw); }
+.coaching-grid { row-gap: 40px; }
+.coach .pl-photo { margin-bottom: 20px; }
+.coach__body { display: grid; gap: 8px; justify-items: start; border-top: 1px solid var(--line-strong); padding-top: 16px; }
+.coach__body .t-label { color: var(--muted); }
+.coach__body h3 { margin: 0; font: 500 20px/28px var(--font-text); }
+.coach__body p { line-height: 26px; max-width: 40ch; }
+.coach__body .link { margin-top: 8px; }
+#contact .close__media { border-radius: 0; }
+#contact .mark { background: var(--p-accent-ink); }
+.pl-photo > img { border-radius: 0; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .offer-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .offer-strip > .pl-photo { grid-column: auto; }
+}
+@media (max-width: 1023px) {
+  .visit--card { padding: 24px; border-radius: var(--r-lg); }
+  .visit-split { row-gap: 24px; margin-top: 32px; }
+}
+@media (max-width: 639px) {
+  .offer-head, .floor-head { margin-bottom: 40px; }
+  .offer-aside { text-align: left; }
+  .offer-aside .link { margin-left: 0; }
+  .offer-groups { row-gap: 32px; }
+  .offer-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
+  .offer-strip > .pl-photo { grid-column: auto; }
+  #floor .pl-bleed { height: auto; aspect-ratio: 4 / 5; }
+  .coaching-grid { row-gap: 24px; }
+  .coach .pl-photo > img { aspect-ratio: 16 / 9; }
+  #coaching .section-head { margin-bottom: 32px; }
+  .visit__tel, .visit__directions { margin-top: 0; }
+  .visit__tel a, .visit__directions a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">APEX</a>
-            <ul class="nav-links">
-                <li><a href="#programs">Programs</a></li>
-                <li><a href="#trainers">Trainers</a></li>
-                <li><a href="#blog">Knowledge</a></li>
-                <li><a href="#locations">Locations</a></li>
-                <li><a href="#testimonials">Reviews</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="nav-cta" onclick="document.getElementById('join').scrollIntoView({behavior: 'smooth'})">Start Now</button>
-            <div class="menu-toggle" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>APEX Performance</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#training">Programs <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#training">
+              <div class="panel"><img class="frame__img" src="assets/img/nav-1.jpg" alt="A lifter pulling a loaded barbell from the floor in low light" loading="lazy"></div>
+              <span class="t-card">Strength Mastery</span>
+              <span class="t-small muted" data-assumed>from $149 a month</span>
+            </a>
+            <a class="menu-card span-3" href="#training">
+              <div class="panel"><img class="frame__img" src="assets/img/nav-2.jpg" alt="An athlete pressing a barbell on a bench" loading="lazy"></div>
+              <span class="t-card">Athletic Development</span>
+              <span class="t-small muted" data-assumed>from $179 a month</span>
+            </a>
+            <a class="menu-card span-3" href="#floor">
+              <div class="panel"><img class="frame__img" src="assets/img/nav-3.jpg" alt="The gym floor with racks and benches in warm light" loading="lazy"></div>
+              <span class="t-card">The training floor</span>
+              <span class="t-small muted">Open 24/7 for members</span>
+            </a>
+          </div>
         </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#coaching">Coaching</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact">Book a trial</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-background"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">UNLEASH YOUR POWER</h1>
-            <p class="hero-subtitle">Elite Training • World-Class Results • Zero Compromise</p>
-            <div class="hero-cta-group">
-                <a href="#join" class="cta-primary">Claim Your Trial</a>
-                <a href="#programs" class="cta-secondary">Explore Programs</a>
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="assets/img/hero-gym.jpg" alt="A wide view of the gym floor with weight racks, benches and barbells under industrial lights" style="--ly-pos: 50% 50%" width="1920" height="1280" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Strength and conditioning gym, Downtown</h1>
+        <p class="hero__lead">Elite coaching, premium equipment and 24/7 access on Performance Drive.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a trial</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">Visit the gym</h2>
+      <p class="type-moment"><a class="type-moment__link" href="https://www.openstreetmap.org/search?query=Performance+Drive%2C+Downtown+District" target="_blank" rel="noopener">Performance Drive, Downtown District</a></p>
+      <div class="grid visit-split">
+        <div class="visit visit--card span-6">
+          <p class="visit__open t-small" data-open-now></p>
+          <div class="visit__cols">
+            <div class="visit__col">
+              <address class="visit__address"><a href="https://www.openstreetmap.org/search?query=Performance+Drive%2C+Downtown+District" target="_blank" rel="noopener">Performance Drive<br>Downtown District</a></address>
+              <p class="visit__tel"><a href="tel:+15551234567">+1 (555) 123-4567</a></p>
+              <p class="visit__directions"><a class="link" href="https://www.openstreetmap.org/search?query=Performance+Drive%2C+Downtown+District" target="_blank" rel="noopener">Get directions</a></p>
             </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="America/Los_Angeles">
+                <dt data-days="mon,tue,wed,thu,fri">Monday to Friday</dt>
+                <dd>5:00 to 23:00</dd>
+                <dt data-days="sat,sun">Saturday and Sunday</dt>
+                <dd>7:00 to 21:00</dd>
+              </dl>
+            </div>
+          </div>
+          <ul class="visit__rows"><li><span>24/7 access</span><span>Available to members</span></li></ul>
         </div>
-    </section>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/visit-gym.jpg" alt="The bright interior of the gym with training equipment along the floor" width="1200" height="900" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
 
-    <!-- Metrics Section -->
-    <section class="metrics">
-        <div class="metrics-container">
-            <div class="metric-item fade-in">
-                <div class="metric-number">15K+</div>
-                <div class="metric-label">Members Transformed</div>
-            </div>
-            <div class="metric-item fade-in">
-                <div class="metric-number">50+</div>
-                <div class="metric-label">Elite Trainers</div>
-            </div>
-            <div class="metric-item fade-in">
-                <div class="metric-number">24/7</div>
-                <div class="metric-label">Access Available</div>
-            </div>
-            <div class="metric-item fade-in">
-                <div class="metric-number">98%</div>
-                <div class="metric-label">Success Rate</div>
-            </div>
+  <section class="section" id="training" style="--hm: 2" aria-labelledby="training-h">
+    <div class="wrap">
+      <div class="grid offer-head">
+        <div class="span-6"><h2 id="training-h">Programs and pricing</h2></div>
+        <p class="offer-aside span-6 start-7">Six programs, one team. <a class="link" href="#contact">Ask about membership</a></p>
+      </div>
+      <div class="grid offer-groups">
+        <div class="span-4">
+          <p class="t-label">Strength and sport</p>
+          <ul class="rows">
+            <li><span class="rows__name">Strength Mastery<small>Progressive overload and compound lifts, programmed for you.</small></span><span class="rows__value" data-assumed>from $149 a month</span></li>
+            <li><span class="rows__name">Athletic Development<small>Speed, agility and plyometrics for competition.</small></span><span class="rows__value" data-assumed>from $179 a month</span></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- Programs Section -->
-    <section id="programs">
-        <div class="section-header fade-in">
-            <div class="section-subtitle">Your Path To Dominance</div>
-            <h2 class="section-title">ELITE PROGRAMS</h2>
-            <p class="section-description">
-                Precision-engineered training systems designed for individuals who refuse to settle for average. Every program is built on proven methodology and delivered by world-class coaches.
-            </p>
+        <div class="span-4">
+          <p class="t-label">Conditioning and groups</p>
+          <ul class="rows">
+            <li><span class="rows__name">Performance Conditioning<small>Metabolic conditioning and energy-system development.</small></span><span class="rows__value" data-assumed>from $129 a month</span></li>
+            <li><span class="rows__name">Group Performance<small>Small-group coaching and a team that holds you to it.</small></span><span class="rows__value" data-assumed>from $89 a month</span></li>
+          </ul>
         </div>
-        <div class="programs-grid">
-            <div class="program-card fade-in">
-                <div class="program-icon">💪</div>
-                <h3 class="program-title">Strength Mastery</h3>
-                <p class="program-description">
-                    Build raw power and functional strength through progressive overload systems and compound movement mastery.
-                </p>
-                <ul class="program-features">
-                    <li>Personalized strength programming</li>
-                    <li>Olympic lifting techniques</li>
-                    <li>Powerlifting fundamentals</li>
-                    <li>Performance tracking & analytics</li>
-                </ul>
-                <a href="#contact" class="program-link">Learn More</a>
-            </div>
-
-            <div class="program-card fade-in">
-                <div class="program-icon">🔥</div>
-                <h3 class="program-title">Performance Conditioning</h3>
-                <p class="program-description">
-                    Elite metabolic conditioning and cardiovascular training for peak athletic performance and endurance.
-                </p>
-                <ul class="program-features">
-                    <li>High-intensity interval protocols</li>
-                    <li>Sport-specific conditioning</li>
-                    <li>Energy system development</li>
-                    <li>Recovery optimization</li>
-                </ul>
-                <a href="#contact" class="program-link">Learn More</a>
-            </div>
-
-            <div class="program-card fade-in">
-                <div class="program-icon">⚡</div>
-                <h3 class="program-title">Body Transformation</h3>
-                <p class="program-description">
-                    Complete physique transformation through scientific training, precision nutrition, and accountability systems.
-                </p>
-                <ul class="program-features">
-                    <li>Body composition analysis</li>
-                    <li>Custom nutrition planning</li>
-                    <li>Metabolic optimization</li>
-                    <li>Weekly progress assessments</li>
-                </ul>
-                <a href="#contact" class="program-link">Learn More</a>
-            </div>
-
-            <div class="program-card fade-in">
-                <div class="program-icon">🏆</div>
-                <h3 class="program-title">Athletic Development</h3>
-                <p class="program-description">
-                    Sport-specific training programs designed to enhance speed, power, agility, and competitive performance.
-                </p>
-                <ul class="program-features">
-                    <li>Speed & agility training</li>
-                    <li>Plyometric development</li>
-                    <li>Movement pattern optimization</li>
-                    <li>Competition preparation</li>
-                </ul>
-                <a href="#contact" class="program-link">Learn More</a>
-            </div>
-
-            <div class="program-card fade-in">
-                <div class="program-icon">🧘</div>
-                <h3 class="program-title">Recovery & Mobility</h3>
-                <p class="program-description">
-                    Advanced recovery protocols, mobility work, and injury prevention strategies for long-term performance.
-                </p>
-                <ul class="program-features">
-                    <li>Functional mobility training</li>
-                    <li>Soft tissue therapy</li>
-                    <li>Movement assessment</li>
-                    <li>Injury prevention protocols</li>
-                </ul>
-                <a href="#contact" class="program-link">Learn More</a>
-            </div>
-
-            <div class="program-card fade-in">
-                <div class="program-icon">👥</div>
-                <h3 class="program-title">Group Performance</h3>
-                <p class="program-description">
-                    High-energy group training sessions that combine community motivation with professional coaching excellence.
-                </p>
-                <ul class="program-features">
-                    <li>Small group coaching</li>
-                    <li>Team accountability</li>
-                    <li>Varied training modalities</li>
-                    <li>Social performance culture</li>
-                </ul>
-                <a href="#contact" class="program-link">Learn More</a>
-            </div>
+        <div class="span-4">
+          <p class="t-label">Body and recovery</p>
+          <ul class="rows">
+            <li><span class="rows__name">Body Transformation<small>Body composition analysis, custom nutrition and weekly checks.</small></span><span class="rows__value" data-assumed>from $299 a month</span></li>
+            <li><span class="rows__name">Recovery &amp; Mobility<small>Mobility work, soft tissue therapy and injury prevention.</small></span><span class="rows__value" data-assumed>from $79 a month</span></li>
+          </ul>
         </div>
-    </section>
+      </div>
+      <div class="grid offer-strip">
+        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-1.jpg" alt="A rack of dumbbells in the gym" width="480" height="480" loading="lazy"></figure>
+        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-2.jpg" alt="An athlete lifting a barbell" width="480" height="480" loading="lazy"></figure>
+        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-3.jpg" alt="A hand gripping a dumbbell" width="480" height="480" loading="lazy"></figure>
+        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-4.jpg" alt="A loaded barbell plate on the bar" width="480" height="480" loading="lazy"></figure>
+        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-5.jpg" alt="A squat rack with a loaded barbell" width="480" height="480" loading="lazy"></figure>
+        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-6.jpg" alt="Hands on a barbell during a lift" width="480" height="480" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
 
-    <!-- Trainers Section -->
-    <section id="trainers">
-        <div class="section-header fade-in">
-            <div class="section-subtitle">World-Class Coaching</div>
-            <h2 class="section-title">ELITE TRAINERS</h2>
-            <p class="section-description">
-                Our coaching team represents the pinnacle of fitness expertise. Each trainer brings elite credentials, proven results, and unwavering commitment to your success.
-            </p>
+  <section class="section" id="floor" aria-labelledby="floor-h">
+    <div class="wrap">
+      <div class="grid floor-head">
+        <div class="span-6"><h2 id="floor-h">The gym floor</h2></div>
+        <p class="offer-aside span-6 start-7">Premium equipment at both locations. <a class="link" href="#coaching">Meet the coaches</a></p>
+      </div>
+      <figure class="pl-bleed" data-moment="picture-develops">
+        <img src="assets/img/floor-gym.jpg" alt="Battle ropes laid across the gym floor beside racks and benches" width="1600" height="1069" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="coaching" style="--hm: 2" aria-labelledby="coaching-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="coaching-h">The coaching team</h2>
+        <p>Olympic lifting, transformation and athletic performance specialists, with 50+ trainers on staff.</p>
+      </div>
+      <div class="grid coaching-grid">
+        <article class="span-4 coach">
+          <figure class="pl-photo" style="--pl-r: 1.3333"><img src="assets/img/coach-1.jpg" alt="A group training class in session on the gym floor" width="800" height="600" loading="lazy"></figure>
+          <div class="coach__body">
+            <p class="t-label">Head performance coach</p>
+            <h3>Marcus Steel, strength coach</h3>
+            <p>A CSCS with a master's in exercise science and 15 years coaching strength.</p>
+            <a class="link" href="#contact">Train with Marcus</a>
+          </div>
+        </article>
+        <article class="span-4 coach">
+          <figure class="pl-photo" style="--pl-r: 1.3333"><img src="assets/img/coach-2.jpg" alt="A coach guiding a client through a weight machine" width="800" height="600" loading="lazy"></figure>
+          <div class="coach__body">
+            <p class="t-label">Transformation specialist</p>
+            <h3>Sarah Phoenix, conditioning coach</h3>
+            <p>A former competitive athlete coaching fat loss, conditioning and HIIT.</p>
+            <a class="link" href="#contact">Train with Sarah</a>
+          </div>
+        </article>
+        <article class="span-4 coach">
+          <figure class="pl-photo" style="--pl-r: 1.3333"><img src="assets/img/coach-3.jpg" alt="A lifter pressing a barbell in the gym" width="800" height="600" loading="lazy"></figure>
+          <div class="coach__body">
+            <p class="t-label">Athletic performance director</p>
+            <h3>David Titan, performance coach</h3>
+            <p>A background with pro sports teams in speed, power and agility.</p>
+            <a class="link" href="#contact">Train with David</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-brand" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="close-h">Book your first session</h2>
+          <p>Email us and we will match you with a coach for your trial.</p>
         </div>
-        <div class="trainers-grid">
-            <div class="trainer-card fade-in">
-                <div class="trainer-image">
-                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=900&h=1200&q=80" alt="Marcus Steel, Head Performance Coach" loading="lazy" decoding="async">
-                </div>
-                <div class="trainer-info">
-                    <h3 class="trainer-name">Marcus Steel</h3>
-                    <p class="trainer-title">Head Performance Coach</p>
-                    <p class="trainer-bio">
-                        15+ years coaching elite athletes and executives. Certified Strength & Conditioning Specialist with a Master's in Exercise Science.
-                    </p>
-                    <div class="trainer-specialties">
-                        <span class="specialty-tag">Strength</span>
-                        <span class="specialty-tag">Olympic Lifting</span>
-                        <span class="specialty-tag">Nutrition</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="trainer-card fade-in">
-                <div class="trainer-image">
-                    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&h=1200&q=80" alt="Sarah Phoenix, Transformation Specialist" loading="lazy" decoding="async">
-                </div>
-                <div class="trainer-info">
-                    <h3 class="trainer-name">Sarah Phoenix</h3>
-                    <p class="trainer-title">Transformation Specialist</p>
-                    <p class="trainer-bio">
-                        Former competitive athlete turned transformation expert. Specializes in body recomposition and metabolic optimization.
-                    </p>
-                    <div class="trainer-specialties">
-                        <span class="specialty-tag">Fat Loss</span>
-                        <span class="specialty-tag">Conditioning</span>
-                        <span class="specialty-tag">HIIT</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="trainer-card fade-in">
-                <div class="trainer-image">
-                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&h=1200&q=80" alt="David Titan, Athletic Performance Director" loading="lazy" decoding="async">
-                </div>
-                <div class="trainer-info">
-                    <h3 class="trainer-name">David Titan</h3>
-                    <p class="trainer-title">Athletic Performance Director</p>
-                    <p class="trainer-bio">
-                        Worked with professional sports teams across multiple disciplines. Expert in speed, power, and explosive movement development.
-                    </p>
-                    <div class="trainer-specialties">
-                        <span class="specialty-tag">Speed Training</span>
-                        <span class="specialty-tag">Agility</span>
-                        <span class="specialty-tag">Sports Science</span>
-                    </div>
-                </div>
-            </div>
+        <a class="btn btn--primary" href="mailto:info@apexperformance.com">Book a trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/img/close-gym.jpg" alt="A member training with a dumbbell under the gym lights" width="1000" height="1000" loading="lazy"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>APEX Performance</a>
+          <p class="footer__lede">Strength, conditioning and recovery coaching in Downtown and Westside.</p>
         </div>
-    </section>
+        <div class="span-2 footer__col"><h3>Programs</h3><ul><li><a href="#training">Training and memberships</a></li><li><a href="#floor">The training floor</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Coaching</h3><ul><li><a href="#coaching">Meet the coaches</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Visit</h3><ul><li><a href="#visit">Find us</a></li><li><a href="#visit">Opening hours</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="tel:+15551234567">Call +1 (555) 123-4567</a></li><li><a href="mailto:info@apexperformance.com">Email us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 APEX Performance</span>
+        <details class="credits"><summary>Photographs via Unsplash</summary><p>Stock photographs via Unsplash, used under the Unsplash License.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
 
-    <!-- Blog Section -->
-    <section id="blog">
-        <div class="section-header fade-in">
-            <div class="section-subtitle">Knowledge Library</div>
-            <h2 class="section-title">LATEST INSIGHTS</h2>
-            <p class="section-description">
-                Expert knowledge, training methodologies, nutrition science, and performance strategies from our elite coaching team.
-            </p>
-        </div>
-        <div class="blog-grid">
-            <article class="blog-card fade-in">
-                <div class="blog-image">
-                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=750&q=80" alt="Athlete performing barbell training in a gym" loading="lazy" decoding="async">
-                </div>
-                <div class="blog-content">
-                    <span class="blog-category">Training</span>
-                    <h3 class="blog-title">The Science of Progressive Overload: Building Strength That Lasts</h3>
-                    <p class="blog-excerpt">
-                        Understanding the fundamental principle behind all strength gains and how to apply it systematically to your training program.
-                    </p>
-                    <div class="blog-meta">
-                        <span>Marcus Steel</span>
-                        <span>5 min read</span>
-                    </div>
-                </div>
-            </article>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#contact">Book a trial</a>
+</nav>
 
-            <article class="blog-card fade-in">
-                <div class="blog-image">
-                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&h=750&q=80" alt="Healthy performance nutrition meal prep on a table" loading="lazy" decoding="async">
-                </div>
-                <div class="blog-content">
-                    <span class="blog-category">Nutrition</span>
-                    <h3 class="blog-title">Metabolic Flexibility: The Key to Sustainable Body Composition</h3>
-                    <p class="blog-excerpt">
-                        Learn how optimizing your body's ability to switch between fuel sources can transform your physique and performance.
-                    </p>
-                    <div class="blog-meta">
-                        <span>Sarah Phoenix</span>
-                        <span>7 min read</span>
-                    </div>
-                </div>
-            </article>
-
-            <article class="blog-card fade-in">
-                <div class="blog-image">
-                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&h=750&q=80" alt="Athlete performing explosive training with battle ropes" loading="lazy" decoding="async">
-                </div>
-                <div class="blog-content">
-                    <span class="blog-category">Performance</span>
-                    <h3 class="blog-title">Athletic Power Development: From Theory to Practice</h3>
-                    <p class="blog-excerpt">
-                        Discover the training methods elite athletes use to develop explosive power and transfer it to sport-specific performance.
-                    </p>
-                    <div class="blog-meta">
-                        <span>David Titan</span>
-                        <span>6 min read</span>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Locations Section -->
-    <section id="locations">
-        <div class="section-header fade-in">
-            <div class="section-subtitle">Find Your Arena</div>
-            <h2 class="section-title">LOCATIONS</h2>
-            <p class="section-description">
-                State-of-the-art training facilities designed for performance. Every location features premium equipment, expert coaching, and a culture of excellence.
-            </p>
-        </div>
-        <div class="locations-grid">
-            <div class="location-card fade-in">
-                <div class="location-map"></div>
-                <div class="location-info">
-                    <h3 class="location-name">Downtown Performance Center</h3>
-                    <p class="location-address">
-                        500 Performance Drive, Suite 100<br>
-                        Downtown District, 90210<br>
-                        United States
-                    </p>
-                    <div class="location-hours">
-                        <h4>Hours of Operation</h4>
-                        <p>Monday - Friday: 5:00 AM - 11:00 PM<br>
-                        Saturday - Sunday: 7:00 AM - 9:00 PM</p>
-                    </div>
-                    <div class="location-contact">
-                        <a href="tel:555-0100" class="contact-btn">Call Now</a>
-                        <a href="#contact" class="contact-btn">Get Directions</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="location-card fade-in">
-                <div class="location-map"></div>
-                <div class="location-info">
-                    <h3 class="location-name">Westside Elite Facility</h3>
-                    <p class="location-address">
-                        2000 Champions Boulevard<br>
-                        Westside, 90211<br>
-                        United States
-                    </p>
-                    <div class="location-hours">
-                        <h4>Hours of Operation</h4>
-                        <p>Monday - Friday: 5:00 AM - 11:00 PM<br>
-                        Saturday - Sunday: 7:00 AM - 9:00 PM</p>
-                    </div>
-                    <div class="location-contact">
-                        <a href="tel:555-0200" class="contact-btn">Call Now</a>
-                        <a href="#contact" class="contact-btn">Get Directions</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section id="testimonials">
-        <div class="section-header fade-in">
-            <div class="section-subtitle">Proven Results</div>
-            <h2 class="section-title">CLIENT SUCCESS</h2>
-            <p class="section-description">
-                Real transformations from real people who committed to excellence and achieved extraordinary results.
-            </p>
-        </div>
-        <div class="testimonials-grid">
-            <div class="testimonial-card fade-in">
-                <p class="testimonial-text">
-                    APEX transformed not just my body, but my entire mindset. The coaching is world-class, the facility is unmatched, and the results speak for themselves. I've never felt stronger or more confident.
-                </p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">JM</div>
-                    <div class="author-info">
-                        <h4>James Mitchell</h4>
-                        <p>CEO, Tech Startup</p>
-                        <div class="testimonial-rating">
-                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="testimonial-card fade-in">
-                <p class="testimonial-text">
-                    After trying countless gyms, I finally found a place that delivers real results. The trainers genuinely care about your progress and push you to levels you didn't think possible. Game changer.
-                </p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">LR</div>
-                    <div class="author-info">
-                        <h4>Lauren Rodriguez</h4>
-                        <p>Marketing Director</p>
-                        <div class="testimonial-rating">
-                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="testimonial-card fade-in">
-                <p class="testimonial-text">
-                    The level of expertise and attention to detail is incredible. Every session is purposeful, every program is personalized, and the community is supportive yet competitive. Worth every penny.
-                </p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">DP</div>
-                    <div class="author-info">
-                        <h4>Derek Patterson</h4>
-                        <p>Professional Athlete</p>
-                        <div class="testimonial-rating">
-                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lead Capture Section -->
-    <section id="join">
-        <div class="join-container">
-            <h2>READY TO DOMINATE?</h2>
-            <p>Claim your complimentary trial session and experience elite training firsthand.</p>
-            <form class="lead-form" onsubmit="handleLeadSubmit(event)">
-                <input type="text" placeholder="Full Name" required>
-                <input type="email" placeholder="Email Address" required>
-                <input type="tel" placeholder="Phone Number" required>
-                <button type="submit">Claim My Trial</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="contact-container">
-            <div class="contact-info fade-in">
-                <h2>GET IN TOUCH</h2>
-                <p>
-                    Have questions about our programs, membership options, or facilities? Our team is ready to help you start your transformation journey.
-                </p>
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <div class="contact-item-icon">📧</div>
-                        <div class="contact-item-content">
-                            <h4>Email</h4>
-                            <p>info@apexperformance.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-item-icon">📞</div>
-                        <div class="contact-item-content">
-                            <h4>Phone</h4>
-                            <p>+1 (555) 123-4567</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-item-icon">📍</div>
-                        <div class="contact-item-content">
-                            <h4>Headquarters</h4>
-                            <p>500 Performance Drive<br>Downtown District, 90210</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-form-container fade-in">
-                <h3>Send Us A Message</h3>
-                <form onsubmit="handleContactSubmit(event)">
-                    <div class="form-group">
-                        <label for="contact-name">Name</label>
-                        <input type="text" id="contact-name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-email">Email</label>
-                        <input type="email" id="contact-email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-subject">Subject</label>
-                        <select id="contact-subject" required>
-                            <option value="">Select a subject</option>
-                            <option value="membership">Membership Inquiry</option>
-                            <option value="programs">Program Information</option>
-                            <option value="training">Personal Training</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-message">Message</label>
-                        <textarea id="contact-message" required></textarea>
-                    </div>
-                    <button type="submit" class="form-submit">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>APEX Performance</h3>
-                <p>Elite fitness training facility dedicated to transforming lives through world-class coaching, cutting-edge programs, and unwavering commitment to excellence.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook">f</a>
-                    <a href="#" aria-label="Instagram">📷</a>
-                    <a href="#" aria-label="Twitter">🐦</a>
-                    <a href="#" aria-label="YouTube">▶</a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <a href="#programs">Programs</a>
-                <a href="#trainers">Our Trainers</a>
-                <a href="#blog">Knowledge Base</a>
-                <a href="#locations">Locations</a>
-                <a href="#testimonials">Testimonials</a>
-            </div>
-            <div class="footer-section">
-                <h3>Resources</h3>
-                <a href="#">Membership Plans</a>
-                <a href="#">Class Schedule</a>
-                <a href="#">Success Stories</a>
-                <a href="#">FAQ</a>
-                <a href="#">Careers</a>
-            </div>
-            <div class="footer-section">
-                <h3>Legal</h3>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Waiver & Release</a>
-                <a href="#">Refund Policy</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 APEX Performance. All rights reserved. Built for champions.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle
-        function toggleMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            const menuToggle = document.querySelector('.menu-toggle');
-            navLinks.classList.toggle('active');
-            menuToggle.classList.toggle('active');
-        }
-
-        // Navbar Scroll Effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Scroll Animation Observer
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all fade-in elements
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Form Handlers
-        function handleLeadSubmit(event) {
-            event.preventDefault();
-            alert('Thank you for your interest! Our team will contact you within 24 hours to schedule your complimentary trial session.');
-            event.target.reset();
-        }
-
-        function handleContactSubmit(event) {
-            event.preventDefault();
-            alert('Thank you for reaching out! We will respond to your message within 24 hours.');
-            event.target.reset();
-        }
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                const navLinks = document.querySelector('.nav-links');
-                const menuToggle = document.querySelector('.menu-toggle');
-                navLinks.classList.remove('active');
-                menuToggle.classList.remove('active');
-            });
-        });
-
-        // Smooth scroll for all internal links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
-
-
