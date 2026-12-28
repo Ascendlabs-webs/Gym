@@ -1,307 +1,967 @@
-<!doctype html>
-<html lang="en" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>APEX Performance: strength and conditioning gym in Downtown</title>
-<meta name="description" content="Elite coaching, premium equipment and 24/7 access at APEX Performance on Performance Drive, Downtown District. Book a trial session.">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="place">
-<meta name="page-kind" content="place">
-<meta name="theme-color" content="#f3f1ec">
-<meta property="og:title" content="APEX Performance: strength and conditioning gym in Downtown">
-<meta property="og:description" content="Elite coaching, premium equipment and 24/7 access at APEX Performance, Downtown District.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<!-- <link rel="canonical" href="https://ascendlabs-webs.github.io/Gym/"> -->
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..600&family=Figtree:wght@400..600&display=swap">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #f3f1ec; --p-surface: #e6e2d9; --p-ink: #1d2530; --p-muted: #5a6270;
-  --p-accent: #2c5877; --p-accent-ink: #ffffff; --p-action: #2c5877; --p-action-ink: #ffffff;
-  --p-inv-bg: #1d2530; --p-inv-surface: #29313b; --p-inv-ink: #f3f1ec; --p-inv-muted: #9a9d9f;
-  --p-inv-accent: #f3f1ec; --p-inv-accent-ink: #1d2530; --p-inv-action: #f3f1ec; --p-inv-action-ink: #1d2530;
-  --font-display: "Gabarito", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif;
-  --display-weight: 400; --display-tracking: -0.03em;
-  --g-alt: var(--p-surface);
-}
-.type-moment { margin: 6px 0 0; font: var(--display-weight) clamp(48px, 6vw, 92px)/1.02 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
-.type-moment a { display: block; background: none; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .04em; text-underline-offset: .08em; transition: text-decoration-color .2s ease; }
-.type-moment a:hover, .type-moment a:focus-visible { text-decoration-color: currentColor; }
-.visit--card { background: var(--g-alt); }
-.visit-split { gap: 24px; margin-top: 20px; }
-.visit__open { color: var(--ink); font-weight: 500; }
-.visit__open:empty { display: none; }
-.visit__address a, .visit__tel a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-.hours dd { white-space: nowrap; }
-.visit__tel { margin-top: 4px; }
-.visit__directions { margin-top: 4px; }
-.offer-head, .floor-head { align-items: end; margin-bottom: 56px; }
-.offer-aside { margin: 0; font-size: 16px; line-height: 1.4; color: var(--muted); text-align: right; }
-.offer-aside .link { color: var(--ink); margin-left: 8px; }
-.offer-groups { row-gap: 32px; }
-.offer-groups .t-label { color: var(--ink); margin-bottom: 12px; }
-.rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; }
-.offer-strip { margin-top: 56px; }
-#floor { overflow: clip; }
-#floor .pl-bleed { width: auto; height: 560px; margin: 0 calc(50% - 50vw); }
-.coaching-grid { row-gap: 40px; }
-.coach .pl-photo { margin-bottom: 20px; }
-.coach__body { display: grid; gap: 8px; justify-items: start; border-top: 1px solid var(--line-strong); padding-top: 16px; }
-.coach__body .t-label { color: var(--muted); }
-.coach__body h3 { margin: 0; font: 500 20px/28px var(--font-text); }
-.coach__body p { line-height: 26px; max-width: 40ch; }
-.coach__body .link { margin-top: 8px; }
-#contact .close__media { border-radius: 0; }
-#contact .mark { background: var(--p-accent-ink); }
-.pl-photo > img { border-radius: 0; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .offer-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .offer-strip > .pl-photo { grid-column: auto; }
-}
-@media (max-width: 1023px) {
-  .visit--card { padding: 24px; border-radius: var(--r-lg); }
-  .visit-split { row-gap: 24px; margin-top: 32px; }
-}
-@media (max-width: 639px) {
-  .offer-head, .floor-head { margin-bottom: 40px; }
-  .offer-aside { text-align: left; }
-  .offer-aside .link { margin-left: 0; }
-  .offer-groups { row-gap: 32px; }
-  .offer-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
-  .offer-strip > .pl-photo { grid-column: auto; }
-  #floor .pl-bleed { height: auto; aspect-ratio: 4 / 5; }
-  .coaching-grid { row-gap: 24px; }
-  .coach .pl-photo > img { aspect-ratio: 16 / 9; }
-  #coaching .section-head { margin-bottom: 32px; }
-  .visit__tel, .visit__directions { margin-top: 0; }
-  .visit__tel a, .visit__directions a { display: inline-flex; align-items: center; min-height: 44px; }
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Strength and conditioning gym in Downtown. Elite coaching, Olympic equipment, six training programs and 24/7 member access on Performance Drive.">
+  <meta name="theme-color" content="#0037B0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="APEX Performance — Strength &amp; Conditioning Gym, Downtown">
+  <meta property="og:description" content="Strength and conditioning gym in Downtown. Elite coaching, Olympic equipment, six training programs and 24/7 member access on Performance Drive.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>APEX Performance — Strength &amp; Conditioning Gym, Downtown</title>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Lexend:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/responsive.css">
 </head>
-<body>
-<header class="nav nav--split">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>APEX Performance</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#training">Programs <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <a class="menu-card span-3" href="#training">
-              <div class="panel"><img class="frame__img" src="assets/img/nav-1.jpg" alt="A lifter pulling a loaded barbell from the floor in low light" loading="lazy"></div>
-              <span class="t-card">Strength Mastery</span>
-              <span class="t-small muted" data-assumed>from $149 a month</span>
-            </a>
-            <a class="menu-card span-3" href="#training">
-              <div class="panel"><img class="frame__img" src="assets/img/nav-2.jpg" alt="An athlete pressing a barbell on a bench" loading="lazy"></div>
-              <span class="t-card">Athletic Development</span>
-              <span class="t-small muted" data-assumed>from $179 a month</span>
-            </a>
-            <a class="menu-card span-3" href="#floor">
-              <div class="panel"><img class="frame__img" src="assets/img/nav-3.jpg" alt="The gym floor with racks and benches in warm light" loading="lazy"></div>
-              <span class="t-card">The training floor</span>
-              <span class="t-small muted">Open 24/7 for members</span>
-            </a>
-          </div>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <div class="h-1 w-full bg-light-secondary-container"></div>
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="wrap max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-6 site-header__inner">
+        <a href="#top" class="site-brand inline-flex items-center gap-2.5 text-light-on-surface">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight">APEX Performance</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-6 site-nav">
+          <a href="#programs" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Programs</a>
+          <a href="#gym-floor" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Gym floor</a>
+          <a href="#coaching" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Coaching</a>
+          <a href="#visit" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Visit</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-sm text-light-secondary bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1 rounded-full tabular-nums site-badge">
+            24/7 Member Access
+          </span>
+          <!-- COMPONENT: button-primary -->
+          <a href="#book-trial" class="site-header__cta inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="font-label text-label-lg">Book a trial</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" class="mobile-menu-btn h-10 w-10 items-center justify-center rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#coaching">Coaching</a></div>
-      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
-      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#contact">Book a trial</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-  </div>
-</header>
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="mobile-nav border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <a href="#gym-floor" class="font-label text-label-lg text-light-on-surface">The gym floor</a>
+        <a href="#programs" class="font-label text-label-lg text-light-on-surface">Programs and pricing</a>
+        <a href="#coaching" class="font-label text-label-lg text-light-on-surface">The coaching team</a>
+        <a href="#book-trial" class="font-label text-label-lg text-light-on-surface">Book a trial</a>
+        <a href="#visit" class="font-label text-label-lg text-light-on-surface">Visit &amp; hours</a>
+      </nav>
+    </header>
 
-<main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="assets/img/hero-gym.jpg" alt="A wide view of the gym floor with weight racks, benches and barbells under industrial lights" style="--ly-pos: 50% 50%" width="1920" height="1280" fetchpriority="high">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Strength and conditioning gym, Downtown</h1>
-        <p class="hero__lead">Elite coaching, premium equipment and 24/7 access on Performance Drive.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a trial</a></div>
-      </div>
-    </div></div>
-  </section>
+    <main id="top" class="flex-1">
 
-  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
-    <div class="wrap">
-      <h2 id="visit-h">Visit the gym</h2>
-      <p class="type-moment"><a class="type-moment__link" href="https://www.openstreetmap.org/search?query=Performance+Drive%2C+Downtown+District" target="_blank" rel="noopener">Performance Drive, Downtown District</a></p>
-      <div class="grid visit-split">
-        <div class="visit visit--card span-6">
-          <p class="visit__open t-small" data-open-now></p>
-          <div class="visit__cols">
-            <div class="visit__col">
-              <address class="visit__address"><a href="https://www.openstreetmap.org/search?query=Performance+Drive%2C+Downtown+District" target="_blank" rel="noopener">Performance Drive<br>Downtown District</a></address>
-              <p class="visit__tel"><a href="tel:+15551234567">+1 (555) 123-4567</a></p>
-              <p class="visit__directions"><a class="link" href="https://www.openstreetmap.org/search?query=Performance+Drive%2C+Downtown+District" target="_blank" rel="noopener">Get directions</a></p>
+      <!-- Magazine Hero: Oversized Typography over Full-Bleed Facility Photo -->
+      <section class="hero relative border-b border-light-outline-variant bg-light-inverse-surface">
+        <div class="hero__media relative h-[520px] w-full overflow-hidden">
+          <img src="assets/img/hero.webp" fetchpriority="high" decoding="async" width="1376" height="768" alt="APEX Performance Downtown strength and conditioning floor with Olympic lifting racks and sprint turf" class="h-full w-full object-cover">
+          <div class="hero__gradient absolute inset-0 bg-gradient-to-r from-light-inverse-surface/90 via-light-inverse-surface/65 to-light-inverse-surface/20"></div>
+
+          <div class="hero__overlay absolute inset-0 wrap max-w-7xl mx-auto px-gutter-lg flex flex-col justify-end pb-12">
+            <div class="hero__content max-w-2xl flex flex-col gap-4">
+              <div class="hero__pill inline-flex items-center gap-2 w-fit rounded-full bg-light-surface-container-lowest/95 px-3 py-1">
+                <span class="h-2 w-2 rounded-full bg-light-secondary"></span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">Performance Drive · Downtown District · Opens 05:00</span>
+              </div>
+
+              <h1 class="hero__title font-headline text-display-lg text-light-on-primary text-balance">
+                Strength and conditioning gym, Downtown
+              </h1>
+
+              <p class="hero__lead font-body text-body-lg text-light-inverse-on-surface text-pretty max-w-xl">
+                Elite coaching, calibrated Olympic equipment, and 24/7 member access on Performance Drive.
+              </p>
+
+              <div class="hero__actions flex flex-wrap items-center gap-3 pt-2">
+                <!-- COMPONENT: button-primary -->
+                <a href="#book-trial" class="inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                  <span class="font-label text-label-lg">Book a trial</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#visit" class="inline-flex items-center justify-center gap-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-5 py-2.5 text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                  <span class="font-label text-label-lg">Visit the gym</span>
+                </a>
+              </div>
             </div>
-            <div class="visit__col">
-              <dl class="hours" data-tz="America/Los_Angeles">
-                <dt data-days="mon,tue,wed,thu,fri">Monday to Friday</dt>
-                <dd>5:00 to 23:00</dd>
-                <dt data-days="sat,sun">Saturday and Sunday</dt>
-                <dd>7:00 to 21:00</dd>
-              </dl>
+          </div>
+        </div>
+
+        <!-- Cobalt Performance Key Metrics Strip -->
+        <div class="bg-light-primary text-light-on-primary border-t border-light-on-primary/20">
+          <div class="metrics__grid wrap max-w-7xl mx-auto px-gutter-lg py-4 grid grid-cols-4 gap-6">
+            <div class="flex items-baseline justify-between border-r border-light-on-primary/25 pr-6">
+              <span class="font-label text-label-md text-light-on-primary-container">Staff coaches</span>
+              <span class="font-mono text-mono-md text-light-on-primary tabular-nums">50+</span>
+            </div>
+            <div class="flex items-baseline justify-between border-r border-light-on-primary/25 pr-6">
+              <span class="font-label text-label-md text-light-on-primary-container">Training tracks</span>
+              <span class="font-mono text-mono-md text-light-on-primary tabular-nums">6</span>
+            </div>
+            <div class="flex items-baseline justify-between border-r border-light-on-primary/25 pr-6">
+              <span class="font-label text-label-md text-light-on-primary-container">Weekday hours</span>
+              <span class="font-mono text-mono-md text-light-on-primary tabular-nums">05:00–23:00</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="font-label text-label-md text-light-on-primary-container">Member access</span>
+              <span class="font-mono text-mono-md text-light-on-primary tabular-nums">24/7 Keycard</span>
             </div>
           </div>
-          <ul class="visit__rows"><li><span>24/7 access</span><span>Available to members</span></li></ul>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/visit-gym.jpg" alt="The bright interior of the gym with training equipment along the floor" width="1200" height="900" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section" id="training" style="--hm: 2" aria-labelledby="training-h">
-    <div class="wrap">
-      <div class="grid offer-head">
-        <div class="span-6"><h2 id="training-h">Programs and pricing</h2></div>
-        <p class="offer-aside span-6 start-7">Six programs, one team. <a class="link" href="#contact">Ask about membership</a></p>
-      </div>
-      <div class="grid offer-groups">
-        <div class="span-4">
-          <p class="t-label">Strength and sport</p>
-          <ul class="rows">
-            <li><span class="rows__name">Strength Mastery<small>Progressive overload and compound lifts, programmed for you.</small></span><span class="rows__value" data-assumed>from $149 a month</span></li>
-            <li><span class="rows__name">Athletic Development<small>Speed, agility and plyometrics for competition.</small></span><span class="rows__value" data-assumed>from $179 a month</span></li>
-          </ul>
-        </div>
-        <div class="span-4">
-          <p class="t-label">Conditioning and groups</p>
-          <ul class="rows">
-            <li><span class="rows__name">Performance Conditioning<small>Metabolic conditioning and energy-system development.</small></span><span class="rows__value" data-assumed>from $129 a month</span></li>
-            <li><span class="rows__name">Group Performance<small>Small-group coaching and a team that holds you to it.</small></span><span class="rows__value" data-assumed>from $89 a month</span></li>
-          </ul>
-        </div>
-        <div class="span-4">
-          <p class="t-label">Body and recovery</p>
-          <ul class="rows">
-            <li><span class="rows__name">Body Transformation<small>Body composition analysis, custom nutrition and weekly checks.</small></span><span class="rows__value" data-assumed>from $299 a month</span></li>
-            <li><span class="rows__name">Recovery &amp; Mobility<small>Mobility work, soft tissue therapy and injury prevention.</small></span><span class="rows__value" data-assumed>from $79 a month</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="grid offer-strip">
-        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-1.jpg" alt="A rack of dumbbells in the gym" width="480" height="480" loading="lazy"></figure>
-        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-2.jpg" alt="An athlete lifting a barbell" width="480" height="480" loading="lazy"></figure>
-        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-3.jpg" alt="A hand gripping a dumbbell" width="480" height="480" loading="lazy"></figure>
-        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-4.jpg" alt="A loaded barbell plate on the bar" width="480" height="480" loading="lazy"></figure>
-        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-5.jpg" alt="A squat rack with a loaded barbell" width="480" height="480" loading="lazy"></figure>
-        <figure class="pl-photo span-2" style="--pl-r: 1"><img src="assets/img/detail-6.jpg" alt="Hands on a barbell during a lift" width="480" height="480" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="floor" aria-labelledby="floor-h">
-    <div class="wrap">
-      <div class="grid floor-head">
-        <div class="span-6"><h2 id="floor-h">The gym floor</h2></div>
-        <p class="offer-aside span-6 start-7">Premium equipment at both locations. <a class="link" href="#coaching">Meet the coaches</a></p>
-      </div>
-      <figure class="pl-bleed" data-moment="picture-develops">
-        <img src="assets/img/floor-gym.jpg" alt="Battle ropes laid across the gym floor beside racks and benches" width="1600" height="1069" loading="lazy">
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="coaching" style="--hm: 2" aria-labelledby="coaching-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="coaching-h">The coaching team</h2>
-        <p>Olympic lifting, transformation and athletic performance specialists, with 50+ trainers on staff.</p>
-      </div>
-      <div class="grid coaching-grid">
-        <article class="span-4 coach">
-          <figure class="pl-photo" style="--pl-r: 1.3333"><img src="assets/img/coach-1.jpg" alt="A group training class in session on the gym floor" width="800" height="600" loading="lazy"></figure>
-          <div class="coach__body">
-            <p class="t-label">Head performance coach</p>
-            <h3>Marcus Steel, strength coach</h3>
-            <p>A CSCS with a master's in exercise science and 15 years coaching strength.</p>
-            <a class="link" href="#contact">Train with Marcus</a>
+      <!-- Gym Floor Showcase (Interactive Zone Tabs) -->
+      <section id="gym-floor" class="py-section border-b border-light-outline-variant bg-light-surface">
+        <div class="wrap max-w-7xl mx-auto px-gutter-lg flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 bg-light-secondary-container rounded-full"></span>
+            <hr class="flex-1 border-light-outline-variant">
           </div>
-        </article>
-        <article class="span-4 coach">
-          <figure class="pl-photo" style="--pl-r: 1.3333"><img src="assets/img/coach-2.jpg" alt="A coach guiding a client through a weight machine" width="800" height="600" loading="lazy"></figure>
-          <div class="coach__body">
-            <p class="t-label">Transformation specialist</p>
-            <h3>Sarah Phoenix, conditioning coach</h3>
-            <p>A former competitive athlete coaching fat loss, conditioning and HIIT.</p>
-            <a class="link" href="#contact">Train with Sarah</a>
+          <div class="floor-head flex items-end justify-between gap-6">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-display-md text-light-on-surface">The gym floor</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Purpose-built training zones across Downtown and Westside with competition-grade hardware.
+              </p>
+            </div>
+            <a href="#coaching" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1">
+              <span>Meet the coaches</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
           </div>
-        </article>
-        <article class="span-4 coach">
-          <figure class="pl-photo" style="--pl-r: 1.3333"><img src="assets/img/coach-3.jpg" alt="A lifter pressing a barbell in the gym" width="800" height="600" loading="lazy"></figure>
-          <div class="coach__body">
-            <p class="t-label">Athletic performance director</p>
-            <h3>David Titan, performance coach</h3>
-            <p>A background with pro sports teams in speed, power and agility.</p>
-            <a class="link" href="#contact">Train with David</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
 
-<footer class="footer closing ground-brand" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head section-head--row">
-        <div>
-          <h2 id="close-h">Book your first session</h2>
-          <p>Email us and we will match you with a coach for your trial.</p>
+          <!-- COMPONENT: tabs-with-icon -->
+          <div class="flex flex-col gap-4">
+            <div role="tablist" aria-label="Gym floor zones" class="floor-tabs inline-flex flex-wrap items-center gap-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low p-1 w-fit">
+              <button type="button" role="tab" id="tab-lifting" aria-selected="true" aria-controls="panel-lifting" tabindex="0" data-zone-tab="lifting" class="inline-flex items-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+                <span class="font-label text-label-lg">Lifting bays</span>
+              </button>
+              <button type="button" role="tab" id="tab-turf" aria-selected="false" aria-controls="panel-turf" tabindex="-1" data-zone-tab="turf" class="inline-flex items-center gap-2 rounded-sm px-4 py-2 text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sprint</span>
+                <span class="font-label text-label-lg">Sprint turf</span>
+              </button>
+              <button type="button" role="tab" id="tab-recovery" aria-selected="false" aria-controls="panel-recovery" tabindex="-1" data-zone-tab="recovery" class="inline-flex items-center gap-2 rounded-sm px-4 py-2 text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">self_improvement</span>
+                <span class="font-label text-label-lg">Recovery studio</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Lifting Bays -->
+            <div role="tabpanel" id="panel-lifting" aria-labelledby="tab-lifting" data-zone-panel="lifting" class="floor-panel grid grid-cols-12 gap-6 items-stretch">
+              <div class="col-span-8 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+                <img src="assets/img/gym-lifting.webp" loading="lazy" decoding="async" width="1376" height="768" alt="Olympic lifting platforms and power racks at APEX Performance" class="floor-img w-full h-[360px] object-cover">
+              </div>
+              <article class="col-span-4 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-light-secondary">Zone 01 · Strength Floor</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Olympic lifting platforms</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Eight competition-grade Eleiko bays with shock-absorbing oak inserts, calibrated bumper plates, and dedicated squat racks.
+                  </p>
+                </div>
+                <dl class="grid grid-cols-2 gap-3 pt-4 border-t border-light-outline-variant">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Platforms</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">8 Bays</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Max load</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">500 kg</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <!-- Panel 2: Sprint Turf -->
+            <div role="tabpanel" id="panel-turf" aria-labelledby="tab-turf" data-zone-panel="turf" hidden class="floor-panel grid grid-cols-12 gap-6 items-stretch">
+              <div class="col-span-8 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+                <img src="assets/img/gym-turf.webp" loading="lazy" decoding="async" width="1376" height="768" alt="Indoor sprint turf track with sleds and kettlebells" class="floor-img w-full h-[360px] object-cover">
+              </div>
+              <article class="col-span-4 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-light-secondary">Zone 02 · Conditioning Lane</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">30-meter sprint turf</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Dedicated speed and metabolic conditioning lane outfitted with prowler sleds, cast-iron kettlebells, and plyometric boxes.
+                  </p>
+                </div>
+                <dl class="grid grid-cols-2 gap-3 pt-4 border-t border-light-outline-variant">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Track length</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">30 m</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Ergs &amp; sleds</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">12 Stations</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <!-- Panel 3: Recovery Studio -->
+            <div role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" data-zone-panel="recovery" hidden class="floor-panel grid grid-cols-12 gap-6 items-stretch">
+              <div class="col-span-8 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+                <img src="assets/img/gym-recovery.webp" loading="lazy" decoding="async" width="1376" height="768" alt="Recovery and mobility studio at APEX Performance" class="floor-img w-full h-[360px] object-cover">
+              </div>
+              <article class="col-span-4 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6">
+                <div class="flex flex-col gap-3">
+                  <span class="font-mono text-mono-sm text-light-secondary">Zone 03 · Mobility &amp; Care</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Recovery &amp; mobility studio</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Quiet soft-tissue therapy bays, compression sleeves, and guided joint-prep stations to keep training volume sustainable.
+                  </p>
+                </div>
+                <dl class="grid grid-cols-2 gap-3 pt-4 border-t border-light-outline-variant">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Therapy bays</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">4 Rooms</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Body scan</dt>
+                    <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">Weekly</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </div>
         </div>
-        <a class="btn btn--primary" href="mailto:info@apexperformance.com">Book a trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <div class="close__media"><img src="assets/img/close-gym.jpg" alt="A member training with a dumbbell under the gym lights" width="1000" height="1000" loading="lazy"></div>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>APEX Performance</a>
-          <p class="footer__lede">Strength, conditioning and recovery coaching in Downtown and Westside.</p>
+      </section>
+
+      <!-- Programs & Pricing (Filterable Compact Grid) -->
+      <section id="programs" class="py-section border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="wrap max-w-7xl mx-auto px-gutter-lg flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 bg-light-primary rounded-full"></span>
+            <hr class="flex-1 border-light-outline-variant">
+          </div>
+          <div class="programs-head flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-display-md text-light-on-surface">Programs and pricing</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Six programs, one coaching team. Select a track to pre-fill your trial session.
+              </p>
+            </div>
+
+            <!-- COMPONENT: tabs-horizontal -->
+            <div>
+              <div role="tablist" aria-label="Program categories" class="inline-flex flex-wrap items-center gap-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-1">
+                <button type="button" role="tab" aria-selected="true" data-program-filter="all" class="rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary transition-colors duration-state-change">
+                  <span class="font-label text-label-md">All (6)</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-program-filter="strength" class="rounded-sm px-3.5 py-1.5 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Strength &amp; sport</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-program-filter="conditioning" class="rounded-sm px-3.5 py-1.5 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Conditioning &amp; groups</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-program-filter="recovery" class="rounded-sm px-3.5 py-1.5 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Body &amp; recovery</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 items-stretch" id="program-grid">
+            <!-- Program 1 -->
+            <article data-category="strength" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-primary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-primary bg-light-surface-variant px-2 py-0.5 rounded-sm w-fit">Strength and sport</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Strength Mastery</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums whitespace-nowrap">$149/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Progressive overload and compound lifts, programmed for you.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">4 sessions / wk</span>
+                <button type="button" data-select-program="Strength Mastery" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 2 -->
+            <article data-category="strength" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-primary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-primary bg-light-surface-variant px-2 py-0.5 rounded-sm w-fit">Strength and sport</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Athletic Development</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums whitespace-nowrap">$179/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Speed, agility and plyometrics for competition.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Speed &amp; power lab</span>
+                <button type="button" data-select-program="Athletic Development" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 3 -->
+            <article data-category="conditioning" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-secondary-container bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-secondary bg-light-secondary/10 px-2 py-0.5 rounded-sm w-fit">Conditioning and groups</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Performance Conditioning</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap">$129/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Metabolic conditioning and energy-system development.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Heart-rate zoned</span>
+                <button type="button" data-select-program="Performance Conditioning" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 4 -->
+            <article data-category="conditioning" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-secondary-container bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-secondary bg-light-secondary/10 px-2 py-0.5 rounded-sm w-fit">Conditioning and groups</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Group Performance</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap">$89/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance">
+                  Small-group coaching and a team that holds you to it.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Max 10 athletes</span>
+                <button type="button" data-select-program="Group Performance" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 5 -->
+            <article data-category="recovery" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-tertiary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-tertiary bg-light-tertiary/10 px-2 py-0.5 rounded-sm w-fit">Body and recovery</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Body Transformation</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-tertiary tabular-nums whitespace-nowrap">$299/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Body composition analysis, custom nutrition and weekly checks.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">1-on-1 check-ins</span>
+                <button type="button" data-select-program="Body Transformation" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Program 6 -->
+            <article data-category="recovery" class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant border-t-2 border-t-light-tertiary bg-light-surface-container-lowest p-5 gap-4">
+              <div class="flex flex-col gap-2">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-tertiary bg-light-tertiary/10 px-2 py-0.5 rounded-sm w-fit">Body and recovery</span>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Recovery &amp; Mobility</h3>
+                  </div>
+                  <span class="font-mono text-mono-md text-light-tertiary tabular-nums whitespace-nowrap">$79/mo</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Mobility work, soft tissue therapy and injury prevention.
+                </p>
+              </div>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">All-access add-on</span>
+                <button type="button" data-select-program="Recovery &amp; Mobility" class="inline-flex items-center gap-1.5 rounded-sm bg-light-primary px-3.5 py-1.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md">Select for trial</span>
+                </button>
+              </footer>
+            </article>
+          </div>
         </div>
-        <div class="span-2 footer__col"><h3>Programs</h3><ul><li><a href="#training">Training and memberships</a></li><li><a href="#floor">The training floor</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Coaching</h3><ul><li><a href="#coaching">Meet the coaches</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Visit</h3><ul><li><a href="#visit">Find us</a></li><li><a href="#visit">Opening hours</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="tel:+15551234567">Call +1 (555) 123-4567</a></li><li><a href="mailto:info@apexperformance.com">Email us</a></li></ul></div>
+      </section>
+
+      <!-- Coaching Team (Portraits + Expandable Specialties) -->
+      <section id="coaching" class="py-section border-b border-light-outline-variant bg-light-surface">
+        <div class="wrap max-w-7xl mx-auto px-gutter-lg flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <span class="h-1 w-10 bg-light-secondary-container rounded-full"></span>
+            <hr class="flex-1 border-light-outline-variant">
+          </div>
+          <div class="flex flex-col gap-1 max-w-2xl">
+            <h2 class="font-headline text-display-md text-light-on-surface">The coaching team</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Olympic lifting, transformation and athletic performance specialists, with 50+ trainers on staff.
+            </p>
+          </div>
+
+          <div class="coach-grid grid grid-cols-3 gap-6 items-stretch">
+            <!-- Coach 1: Marcus Steel -->
+            <article class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div>
+                <div class="coach-photo h-72 w-full overflow-hidden bg-light-surface-container border-b-2 border-light-primary">
+                  <img src="assets/img/coach-marcus.webp" loading="lazy" decoding="async" width="896" height="1200" alt="Marcus Steel, Head Performance Coach" class="h-full w-full object-cover object-top">
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-mono text-mono-sm text-light-primary bg-light-surface-variant px-2 py-0.5 rounded-sm w-fit">Head performance coach</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Marcus Steel</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    A CSCS with a master&#39;s in exercise science and 15 years coaching strength.
+                  </p>
+                  <hr class="border-light-outline-variant my-1">
+                  <button type="button" data-bio-toggle="bio-marcus" aria-expanded="false" class="w-fit inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span class="font-label text-label-md">View specialties</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="bio-marcus" hidden class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Focus: Barbell periodization, Olympic lifts, powerlifting peaking</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">Availability: Mon–Fri 06:00–14:00</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                <button type="button" data-select-coach="Marcus Steel" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Train with Marcus</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Coach 2: Sarah Phoenix -->
+            <article class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div>
+                <div class="coach-photo h-72 w-full overflow-hidden bg-light-surface-container border-b-2 border-light-secondary-container">
+                  <img src="assets/img/coach-sarah.webp" loading="lazy" decoding="async" width="896" height="1200" alt="Sarah Phoenix, Transformation Specialist" class="h-full w-full object-cover object-top">
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-mono text-mono-sm text-light-secondary bg-light-secondary/10 px-2 py-0.5 rounded-sm w-fit">Transformation specialist</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Sarah Phoenix</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    A former competitive athlete coaching fat loss, conditioning and HIIT.
+                  </p>
+                  <hr class="border-light-outline-variant my-1">
+                  <button type="button" data-bio-toggle="bio-sarah" aria-expanded="false" class="w-fit inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span class="font-label text-label-md">View specialties</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="bio-sarah" hidden class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Focus: Body recomposition, metabolic conditioning, nutrition</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">Availability: Mon–Sat 07:00–16:00</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                <button type="button" data-select-coach="Sarah Phoenix" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Train with Sarah</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Coach 3: David Titan -->
+            <article class="h-full flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+              <div>
+                <div class="coach-photo h-72 w-full overflow-hidden bg-light-surface-container border-b-2 border-light-tertiary">
+                  <img src="assets/img/coach-david.webp" loading="lazy" decoding="async" width="896" height="1200" alt="David Titan, Athletic Performance Director" class="h-full w-full object-cover object-top">
+                </div>
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-mono text-mono-sm text-light-tertiary bg-light-tertiary/10 px-2 py-0.5 rounded-sm w-fit">Athletic performance director</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface">David Titan</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    A background with pro sports teams in speed, power and agility.
+                  </p>
+                  <hr class="border-light-outline-variant my-1">
+                  <button type="button" data-bio-toggle="bio-david" aria-expanded="false" class="w-fit inline-flex items-center gap-1 text-light-primary hover:underline">
+                    <span class="font-label text-label-md">View specialties</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div id="bio-david" hidden class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-on-surface">Focus: Sprint mechanics, plyometrics, return-to-sport</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">Availability: Tue–Sat 10:00–19:00</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                <button type="button" data-select-coach="David Titan" class="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Train with David</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Trial Booking Stepper -->
+      <section id="book-trial" class="py-section border-b border-light-outline-variant bg-light-surface-variant/35">
+        <div class="booking-grid wrap max-w-7xl mx-auto px-gutter-lg grid grid-cols-12 gap-8 items-start">
+          <div class="col-span-5 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="h-1 w-10 bg-light-primary rounded-full"></span>
+              <span class="font-mono text-mono-sm text-light-secondary">60-Minute Assessment</span>
+            </div>
+            <h2 class="font-headline text-display-md text-light-on-surface">Book your first session</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Pick your training track, match with a head coach, and lock in a Downtown floor slot in under a minute.
+            </p>
+            <div class="rounded-sm bg-light-inverse-surface text-light-inverse-on-surface p-5 flex flex-col gap-3 border-t-2 border-t-light-secondary-container">
+              <div class="flex items-center justify-between pb-2.5 border-b border-light-on-surface-variant/30">
+                <span class="font-label text-label-md text-light-inverse-on-surface">Selected program</span>
+                <span id="summary-program" class="font-label text-label-lg text-light-on-primary">Strength Mastery</span>
+              </div>
+              <div class="flex items-center justify-between pb-2.5 border-b border-light-on-surface-variant/30">
+                <span class="font-label text-label-md text-light-inverse-on-surface">Matched coach</span>
+                <span id="summary-coach" class="font-label text-label-lg text-light-on-primary">Marcus Steel</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-inverse-on-surface">Time slot</span>
+                <span id="summary-slot" class="font-mono text-mono-md text-light-inverse-primary tabular-nums">Tomorrow · 06:30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stepper Card -->
+          <div class="col-span-7 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-6">
+            <!-- Stepper Progress Header -->
+            <div class="grid grid-cols-3 gap-2 pb-4 border-b border-light-outline-variant">
+              <button type="button" data-step-jump="1" class="flex items-center gap-2 text-left">
+                <span id="step-badge-1" class="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm">1</span>
+                <span class="font-label text-label-md text-light-on-surface">Program</span>
+              </button>
+              <button type="button" data-step-jump="2" class="flex items-center gap-2 text-left">
+                <span id="step-badge-2" class="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">2</span>
+                <span class="font-label text-label-md text-light-on-surface-variant">Coach &amp; time</span>
+              </button>
+              <button type="button" data-step-jump="3" class="flex items-center gap-2 text-left">
+                <span id="step-badge-3" class="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-light-surface-container text-light-on-surface-variant font-mono text-mono-sm">3</span>
+                <span class="font-label text-label-md text-light-on-surface-variant">Confirm</span>
+              </button>
+            </div>
+
+            <!-- Step 1: Goal & Program -->
+            <div id="booking-step-1" class="flex flex-col gap-4">
+              <h3 class="font-title text-title-lg text-light-on-surface">Choose your primary training track</h3>
+              <div class="goal-opts grid grid-cols-2 gap-3">
+                <button type="button" data-goal-opt="Strength Mastery" class="text-left rounded-sm border border-light-primary bg-light-surface-container-low p-3.5 flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface">Strength Mastery</span>
+                  <span class="font-mono text-mono-sm text-light-primary">$149/mo</span>
+                </button>
+                <button type="button" data-goal-opt="Athletic Development" class="text-left rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center justify-between hover:border-light-primary">
+                  <span class="font-label text-label-lg text-light-on-surface">Athletic Development</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">$179/mo</span>
+                </button>
+                <button type="button" data-goal-opt="Performance Conditioning" class="text-left rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center justify-between hover:border-light-primary">
+                  <span class="font-label text-label-lg text-light-on-surface">Performance Conditioning</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">$129/mo</span>
+                </button>
+                <button type="button" data-goal-opt="Body Transformation" class="text-left rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-3.5 flex items-center justify-between hover:border-light-primary">
+                  <span class="font-label text-label-lg text-light-on-surface">Body Transformation</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">$299/mo</span>
+                </button>
+              </div>
+              <div class="flex justify-end pt-2">
+                <button type="button" id="to-step-2" class="inline-flex items-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Continue to coach &amp; time</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Coach & Time Slot -->
+            <div id="booking-step-2" hidden class="flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <h3 class="font-title text-title-lg text-light-on-surface">Select your coach &amp; floor time</h3>
+                <div class="coach-opts grid grid-cols-3 gap-2">
+                  <button type="button" data-coach-opt="Marcus Steel" class="rounded-sm border border-light-primary bg-light-surface-container-low px-3 py-2 text-left">
+                    <span class="font-label text-label-md text-light-on-surface block">Marcus Steel</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Strength</span>
+                  </button>
+                  <button type="button" data-coach-opt="Sarah Phoenix" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-left hover:border-light-primary">
+                    <span class="font-label text-label-md text-light-on-surface block">Sarah Phoenix</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Conditioning</span>
+                  </button>
+                  <button type="button" data-coach-opt="David Titan" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-left hover:border-light-primary">
+                    <span class="font-label text-label-md text-light-on-surface block">David Titan</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Performance</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Available tomorrow (Downtown)</span>
+                <div class="slot-opts grid grid-cols-4 gap-2">
+                  <button type="button" data-slot-opt="Tomorrow · 06:30" class="rounded-sm border border-light-primary bg-light-surface-container-low py-2 text-center font-mono text-mono-md text-light-on-surface tabular-nums">06:30</button>
+                  <button type="button" data-slot-opt="Tomorrow · 12:00" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest py-2 text-center font-mono text-mono-md text-light-on-surface hover:border-light-primary tabular-nums">12:00</button>
+                  <button type="button" data-slot-opt="Tomorrow · 17:30" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest py-2 text-center font-mono text-mono-md text-light-on-surface hover:border-light-primary tabular-nums">17:30</button>
+                  <button type="button" data-slot-opt="Tomorrow · 19:00" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest py-2 text-center font-mono text-mono-md text-light-on-surface hover:border-light-primary tabular-nums">19:00</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <button type="button" id="back-to-1" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="font-label text-label-lg">Back</span>
+                </button>
+                <button type="button" id="to-step-3" class="inline-flex items-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-lg">Continue to details</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <form id="booking-step-3" hidden class="flex flex-col gap-4">
+              <h3 class="font-title text-title-lg text-light-on-surface">Your check-in details</h3>
+              <div class="detail-fields grid grid-cols-2 gap-4">
+                <!-- COMPONENT: input-field-text -->
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Full name</span>
+                  <input id="trial-name" type="text" required placeholder="Jordan Alvarez" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+
+                <!-- COMPONENT: input-field-icon -->
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface">Email</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-[18px] text-light-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+                    <input id="trial-email" type="email" required placeholder="jordan@example.com" inputmode="email" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </label>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <button type="button" id="back-to-2" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-light-on-surface hover:bg-light-surface-container-low">
+                  <span class="font-label text-label-lg">Back</span>
+                </button>
+                <button type="submit" class="inline-flex items-center gap-2 rounded-sm bg-light-primary px-5 py-2.5 text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-lg">Confirm trial slot</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="booking-confirmed" hidden class="flex flex-col gap-3 rounded-sm border border-light-outline-variant bg-light-surface-container-low p-5">
+              <div class="flex items-center gap-2 text-light-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Trial session reserved</h3>
+              </div>
+              <p id="confirm-message" class="font-body text-body-md text-light-on-surface-variant">
+                Your 60-minute assessment is confirmed at Performance Drive, Downtown District.
+              </p>
+              <div class="pt-2">
+                <button type="button" id="reset-booking" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-light-on-surface hover:bg-light-surface-container">
+                  <span class="font-label text-label-md">Book another session</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit & Hours -->
+      <section id="visit" class="py-section bg-light-surface">
+        <div class="visit-grid wrap max-w-7xl mx-auto px-gutter-lg grid grid-cols-12 gap-8 items-stretch">
+          <div class="col-span-5 flex flex-col justify-between rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-6 gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-sm text-light-secondary">Visit the gym</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">Performance Drive, Downtown District</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">+1 (555) 123-4567</p>
+            </div>
+
+            <dl class="flex flex-col gap-3 border-t border-b border-light-outline-variant py-4">
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-light-on-surface-variant">Monday to Friday</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">05:00 – 23:00</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-light-on-surface-variant">Saturday and Sunday</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">07:00 – 21:00</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-light-on-surface-variant">24/7 access</dt>
+                <dd class="font-mono text-mono-md text-light-primary">Available to members</dd>
+              </div>
+            </dl>
+
+            <a href="#book-trial" class="inline-flex items-center gap-2 w-fit rounded-sm border border-light-outline-variant bg-light-surface-container-low px-4 py-2 text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+              <span class="font-label text-label-lg">Get directions</span>
+            </a>
+          </div>
+
+          <div class="visit-photo col-span-7 rounded-sm border border-light-outline-variant overflow-hidden bg-light-surface-container-lowest">
+            <img src="assets/img/gym-turf.webp" loading="lazy" decoding="async" width="1376" height="768" alt="APEX Performance Downtown training floor and sprint turf" class="w-full h-full min-h-[320px] object-cover">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-inverse-surface text-light-inverse-on-surface">
+      <div class="footer-grid wrap max-w-7xl mx-auto px-gutter-lg py-10 grid grid-cols-12 gap-8">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span class="font-headline text-headline-sm text-light-on-primary">APEX Performance</span>
+          <p class="font-body text-body-md text-light-inverse-on-surface">
+            Strength, conditioning and recovery coaching in Downtown and Westside.
+          </p>
+        </div>
+        <div class="col-span-2 flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-primary">Programs</span>
+          <a href="#programs" class="font-body text-body-md text-light-inverse-on-surface hover:underline">Training and memberships</a>
+          <a href="#gym-floor" class="font-body text-body-md text-light-inverse-on-surface hover:underline">The training floor</a>
+        </div>
+        <div class="col-span-2 flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-primary">Coaching</span>
+          <a href="#coaching" class="font-body text-body-md text-light-inverse-on-surface hover:underline">Meet the coaches</a>
+        </div>
+        <div class="col-span-2 flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-primary">Visit</span>
+          <a href="#visit" class="font-body text-body-md text-light-inverse-on-surface hover:underline">Find us</a>
+          <a href="#visit" class="font-body text-body-md text-light-inverse-on-surface hover:underline">Opening hours</a>
+        </div>
+        <div class="col-span-2 flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-primary">Contact</span>
+          <span class="font-mono text-mono-sm text-light-inverse-on-surface tabular-nums">+1 (555) 123-4567</span>
+          <a href="#book-trial" class="font-body text-body-md text-light-inverse-on-surface hover:underline">Book a trial</a>
+        </div>
       </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 APEX Performance</span>
-        <details class="credits"><summary>Photographs via Unsplash</summary><p>Stock photographs via Unsplash, used under the Unsplash License.</p></details>
+      <div class="footer-legal border-t border-light-on-surface-variant/30 wrap max-w-7xl mx-auto px-gutter-lg py-4 flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-inverse-on-surface">© 2026 APEX Performance</span>
+        <span class="font-label text-label-sm text-light-inverse-on-surface">Performance Drive, Downtown District</span>
       </div>
-    </div>
+    </footer>
+
   </div>
-</footer>
 
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--primary" href="#contact">Book a trial</a>
-</nav>
+  <script>
+    (function () {
+      // Gym floor zone tabs
+      var zoneTabs = document.querySelectorAll('[data-zone-tab]');
+      var zonePanels = document.querySelectorAll('[data-zone-panel]');
+      zoneTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-zone-tab');
+          zoneTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.tabIndex = active ? 0 : -1;
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          zonePanels.forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-zone-panel') !== target;
+          });
+        });
+      });
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-</body>
-</html>
+      // Program category filters
+      var filterTabs = document.querySelectorAll('[data-program-filter]');
+      var programCards = document.querySelectorAll('#program-grid [data-category]');
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-program-filter');
+          filterTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          programCards.forEach(function (card) {
+            var match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      // Coach bio expanders
+      document.querySelectorAll('[data-bio-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-bio-toggle'));
+          if (!target) return;
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          target.hidden = expanded;
+        });
+      });
+
+      // Trial booking stepper state
+      var state = { program: 'Strength Mastery', coach: 'Marcus Steel', slot: 'Tomorrow · 06:30' };
+      var sumProg = document.getElementById('summary-program');
+      var sumCoach = document.getElementById('summary-coach');
+      var sumSlot = document.getElementById('summary-slot');
+
+      function syncSummary() {
+        if (sumProg) sumProg.textContent = state.program;
+        if (sumCoach) sumCoach.textContent = state.coach;
+        if (sumSlot) sumSlot.textContent = state.slot;
+      }
+
+      function showStep(n) {
+        [1, 2, 3].forEach(function (i) {
+          var el = document.getElementById('booking-step-' + i);
+          var badge = document.getElementById('step-badge-' + i);
+          if (el) el.hidden = i !== n;
+          if (badge) {
+            badge.classList.toggle('bg-light-primary', i === n);
+            badge.classList.toggle('text-light-on-primary', i === n);
+            badge.classList.toggle('bg-light-surface-container', i !== n);
+            badge.classList.toggle('text-light-on-surface-variant', i !== n);
+          }
+        });
+        var confirmed = document.getElementById('booking-confirmed');
+        if (confirmed) confirmed.hidden = true;
+      }
+
+      document.querySelectorAll('[data-step-jump]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showStep(Number(btn.getAttribute('data-step-jump')));
+        });
+      });
+      var to2 = document.getElementById('to-step-2');
+      var to3 = document.getElementById('to-step-3');
+      var back1 = document.getElementById('back-to-1');
+      var back2 = document.getElementById('back-to-2');
+      if (to2) to2.addEventListener('click', function () { showStep(2); });
+      if (to3) to3.addEventListener('click', function () { showStep(3); });
+      if (back1) back1.addEventListener('click', function () { showStep(1); });
+      if (back2) back2.addEventListener('click', function () { showStep(2); });
+
+      document.querySelectorAll('[data-goal-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.program = btn.getAttribute('data-goal-opt');
+          document.querySelectorAll('[data-goal-opt]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-surface-container-low', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          syncSummary();
+        });
+      });
+
+      document.querySelectorAll('[data-coach-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.coach = btn.getAttribute('data-coach-opt');
+          document.querySelectorAll('[data-coach-opt]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-surface-container-low', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          syncSummary();
+        });
+      });
+
+      document.querySelectorAll('[data-slot-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.slot = btn.getAttribute('data-slot-opt');
+          document.querySelectorAll('[data-slot-opt]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('bg-light-surface-container-low', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          syncSummary();
+        });
+      });
+
+      // Pre-fill from program cards & coach cards
+      document.querySelectorAll('[data-select-program]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.program = btn.getAttribute('data-select-program');
+          syncSummary();
+          showStep(2);
+          document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-select-coach]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.coach = btn.getAttribute('data-select-coach');
+          syncSummary();
+          showStep(2);
+          document.getElementById('book-trial').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      var form = document.getElementById('booking-step-3');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('trial-name').value || 'Athlete').trim();
+          var msg = document.getElementById('confirm-message');
+          if (msg) {
+            msg.textContent = name + ', your ' + state.program + ' trial with ' + state.coach + ' is reserved for ' + state.slot + ' at Performance Drive, Downtown District.';
+          }
+          [1, 2, 3].forEach(function (i) {
+            var el = document.getElementById('booking-step-' + i);
+            if (el) el.hidden = true;
+          });
+          document.getElementById('booking-confirmed').hidden = false;
+        });
+      }
+
+      var resetBtn = document.getElementById('reset-booking');
+      if (resetBtn) resetBtn.addEventListener('click', function () { showStep(1); });
+    
+      // Mobile menu
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        var setMenu = function (open) {
+          mobileNav.hidden = !open;
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          var icon = menuBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = open ? 'close' : 'menu';
+        };
+        menuBtn.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+        mobileNav.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { setMenu(false); });
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 900 && !mobileNav.hidden) setMenu(false);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
